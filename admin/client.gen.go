@@ -719,7 +719,7 @@ type RealmTheme struct {
 	FontFaces *[]RealmThemeFontFace `json:"font_faces,omitempty"`
 
 	// Values The theme settings by name: Lattice tokens such as `--lt-primary` and settings such as `logo-url`.
-	Values *[]string `json:"values,omitempty"`
+	Values *map[string]string `json:"values,omitempty"`
 }
 
 // RealmThemeAssetCollection defines model for RealmThemeAssetCollection.
@@ -792,7 +792,7 @@ type RealmThemePatch struct {
 	FontFaces *[]RealmThemeFontFace `json:"font_faces,omitempty"`
 
 	// Values Any subset of the theme settings by name. Settings left out keep their value; `null` clears one.
-	Values *[]string `json:"values,omitempty"`
+	Values *map[string]*string `json:"values,omitempty"`
 }
 
 // UpdateRealmData defines model for UpdateRealmData.

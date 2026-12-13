@@ -33,6 +33,11 @@ func generate() error {
 	if err := readJSON("openapi/operations.json", &names); err != nil {
 		return err
 	}
+	var corrections overrides
+	if err := readJSON("openapi/overrides.json", &corrections); err != nil {
+		return err
+	}
+	applied := map[string]bool{}
 	temporary, err := os.MkdirTemp("", "lock-client-")
 	if err != nil {
 		return err
@@ -42,6 +47,9 @@ func generate() error {
 		var document object
 		if err := readJSON("openapi/"+group+".json", &document); err != nil {
 			return err
+		}
+		if err := corrections.apply(document, applied); err != nil {
+			return fmt.Errorf("%s: %w", group, err)
 		}
 		if err := prepare(document, names); err != nil {
 			return fmt.Errorf("%s: %w", group, err)
@@ -59,6 +67,44 @@ func generate() error {
 		if err := command.Run(); err != nil {
 			return err
 		}
+	}
+	for key := range corrections.Properties {
+		if !applied[key] {
+			return fmt.Errorf("override %s matches no schema property", key)
+		}
+	}
+	return nil
+}
+
+// overrides corrects schemas that Lock's OpenAPI export describes wrongly.
+type overrides struct {
+	Schemas    map[string]object `json:"schemas"`
+	Properties map[string]object `json:"properties"`
+}
+
+func (o overrides) apply(document object, applied map[string]bool) error {
+	schemas := document["components"].(map[string]any)["schemas"].(map[string]any)
+	for name, schema := range o.Schemas {
+		if _, exists := schemas[name]; exists {
+			return fmt.Errorf("override schema %s already exists", name)
+		}
+		schemas[name] = schema
+	}
+	for key, schema := range o.Properties {
+		name, property, ok := strings.Cut(key, ".")
+		if !ok {
+			return fmt.Errorf("override %s must have the form Schema.property", key)
+		}
+		target, ok := schemas[name].(map[string]any)
+		if !ok {
+			continue
+		}
+		properties, _ := target["properties"].(map[string]any)
+		if _, exists := properties[property]; !exists {
+			continue
+		}
+		properties[property] = schema
+		applied[key] = true
 	}
 	return nil
 }

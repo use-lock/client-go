@@ -540,7 +540,7 @@ type AccountData struct {
 	Name string `json:"name"`
 
 	// Properties Free-form JSON object the user and administrators keep on the account.
-	Properties string `json:"properties"`
+	Properties map[string]interface{} `json:"properties"`
 
 	// Realm The slug of the realm the user belongs to.
 	Realm string `json:"realm"`
@@ -1028,7 +1028,7 @@ type UpdateAccountData struct {
 	Name *string `json:"name,omitempty"`
 
 	// Properties A JSON merge patch (RFC 7396) for the properties: keys set to `null` are removed, objects merge, other values replace.
-	Properties *[]string `json:"properties,omitempty"`
+	Properties *map[string]interface{} `json:"properties,omitempty"`
 
 	// Timezone Preferred IANA time zone. `null` falls back to the default.
 	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`

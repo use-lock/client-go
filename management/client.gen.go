@@ -1925,7 +1925,7 @@ type CreateUserData struct {
 	Password *string `json:"password,omitempty"`
 
 	// Properties Free-form JSON object for the application's own user properties, at most 16 KB.
-	Properties *[]string `json:"properties,omitempty"`
+	Properties *map[string]interface{} `json:"properties,omitempty"`
 
 	// Timezone Preferred IANA time zone.
 	Timezone *string `json:"timezone,omitempty"`
@@ -2089,6 +2089,15 @@ type RoleData struct {
 // RoleKind Where a role applies. A realm role is held across the whole realm. The tenant kinds only count inside a tenant: a preset is offered in every tenant of the realm without being copied, so a change to its scopes reaches all of them at once, the owner preset is the one a tenant's creator receives, and a tenant role belongs to exactly one tenant.
 type RoleKind string
 
+// RoleReference defines model for RoleReference.
+type RoleReference struct {
+	// ID The UUID of the role.
+	ID string `json:"id"`
+
+	// Name Name of the role.
+	Name string `json:"name"`
+}
+
 // RoleResponse defines model for RoleResponse.
 type RoleResponse struct {
 	Data RoleData `json:"data"`
@@ -2199,7 +2208,8 @@ type SocialProviderResponse struct {
 
 // SyncUserRolesData defines model for SyncUserRolesData.
 type SyncUserRolesData struct {
-	Roles *map[string]interface{} `json:"roles,omitempty"`
+	// Roles UUIDs of the realm-wide roles the user holds afterwards. Roles left out are taken away; an empty list takes all of them away.
+	Roles *[]openapi_types.UUID `json:"roles,omitempty"`
 }
 
 // TenantCollection defines model for TenantCollection.
@@ -2287,7 +2297,7 @@ type TenantMemberData struct {
 	Name string `json:"name"`
 
 	// Roles Roles the user holds in the tenant, sorted by name.
-	Roles []string `json:"roles"`
+	Roles []RoleReference `json:"roles"`
 
 	// User The UUID of the user, used in this API’s paths.
 	User string `json:"user"`
@@ -2402,7 +2412,7 @@ type UpdateUserData struct {
 	Name *string `json:"name,omitempty"`
 
 	// Properties A JSON merge patch (RFC 7396) for the user's properties: keys set to `null` are removed, objects merge, other values replace.
-	Properties *[]string `json:"properties,omitempty"`
+	Properties *map[string]interface{} `json:"properties,omitempty"`
 
 	// Timezone Preferred IANA time zone. `null` falls back to the default.
 	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`
@@ -2461,13 +2471,13 @@ type UserData struct {
 	Name string `json:"name"`
 
 	// Properties Free-form JSON object the user and administrators keep on the account.
-	Properties string `json:"properties"`
+	Properties map[string]interface{} `json:"properties"`
 
 	// Realm The slug of the realm the user belongs to.
 	Realm string `json:"realm"`
 
 	// Roles Realm-wide roles the user holds, sorted by name. Tenant roles are listed with the tenant memberships.
-	Roles []string `json:"roles"`
+	Roles []RoleReference `json:"roles"`
 
 	// Timezone Preferred IANA time zone.
 	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`
@@ -2508,7 +2518,7 @@ type UserMembershipData struct {
 	Name string `json:"name"`
 
 	// Roles Roles the user holds in the tenant, sorted by name.
-	Roles []string `json:"roles"`
+	Roles []RoleReference `json:"roles"`
 
 	// Slug Slug that names the tenant in the `tenant:{slug}` scope.
 	Slug string `json:"slug"`
