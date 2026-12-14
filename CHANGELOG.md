@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/use-lock/client-go/compare/v0.3.0...v0.4.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* the ListRealmsParamsSort constants are now prefixed (ListRealmsParamsSortName, ...) because the admin API gained a second sort enum.
+
+### Features
+
+* sync with Lock 0.5 (tenants, roles, users, account, theme assets) ([#9](https://github.com/use-lock/client-go/issues/9)) ([5787d1e](https://github.com/use-lock/client-go/commit/5787d1ea97f97c92e3ecafa4c903c0380815eae5))
+
 ## [0.3.0](https://github.com/use-lock/client-go/compare/v0.2.0...v0.3.0) (2026-10-26)
 
 
