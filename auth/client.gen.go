@@ -14,6 +14,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/oapi-codegen/nullable"
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 	lock "github.com/use-lock/client-go"
@@ -518,6 +519,44 @@ func (e AuthorizeParamsResponseMode) Valid() bool {
 	}
 }
 
+// AccountData defines model for AccountData.
+type AccountData struct {
+	// CreatedAt When the user was created.
+	CreatedAt nullable.Nullable[string] `json:"created_at,omitempty"`
+
+	// Email Email address.
+	Email string `json:"email"`
+
+	// EmailVerifiedAt When the email address was verified.
+	EmailVerifiedAt nullable.Nullable[string] `json:"email_verified_at,omitempty"`
+
+	// ID The subject identifier of the user.
+	ID string `json:"id"`
+
+	// Locale Preferred language.
+	Locale nullable.Nullable[string] `json:"locale,omitempty"`
+
+	// Name Display name.
+	Name string `json:"name"`
+
+	// Properties Free-form JSON object the user and administrators keep on the account.
+	Properties map[string]interface{} `json:"properties"`
+
+	// Realm The slug of the realm the user belongs to.
+	Realm string `json:"realm"`
+
+	// Timezone Preferred IANA time zone.
+	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`
+
+	// UpdatedAt When the user was last changed.
+	UpdatedAt nullable.Nullable[string] `json:"updated_at,omitempty"`
+}
+
+// AccountResponse defines model for AccountResponse.
+type AccountResponse struct {
+	Data AccountData `json:"data"`
+}
+
 // AuthorizationCodeRequest defines model for AuthorizationCodeRequest.
 type AuthorizationCodeRequest struct {
 	// ClientID Required for form-secret and public-client authentication. Omit when using HTTP Basic.
@@ -980,6 +1019,36 @@ type TokenExchangeRequest0 = interface{}
 // TokenExchangeRequest1 defines model for TokenExchangeRequest.1.
 type TokenExchangeRequest1 = interface{}
 
+// UpdateAccountData defines model for UpdateAccountData.
+type UpdateAccountData struct {
+	// Locale Preferred language, one of the locales Lock ships. `null` falls back to the default.
+	Locale nullable.Nullable[string] `json:"locale,omitempty"`
+
+	// Name Display name.
+	Name *string `json:"name,omitempty"`
+
+	// Properties A JSON merge patch (RFC 7396) for the properties: keys set to `null` are removed, objects merge, other values replace.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// Timezone Preferred IANA time zone. `null` falls back to the default.
+	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`
+}
+
+// AuthenticationException defines model for AuthenticationException.
+type AuthenticationException struct {
+	// Message Error overview.
+	Message string `json:"message"`
+}
+
+// ValidationException defines model for ValidationException.
+type ValidationException struct {
+	// Errors A detailed description of each field that failed validation.
+	Errors map[string][]string `json:"errors"`
+
+	// Message Errors overview.
+	Message string `json:"message"`
+}
+
 // AuthorizeParams defines parameters for Authorize.
 type AuthorizeParams struct {
 	ClientID     string                      `form:"client_id" json:"client_id"`
@@ -1048,6 +1117,9 @@ type RevokeTokenFormdataRequestBody = OAuthPresentedToken
 
 // IssueTokenFormdataRequestBody defines body for IssueToken for application/x-www-form-urlencoded ContentType.
 type IssueTokenFormdataRequestBody = OAuthTokenRequest
+
+// UpdateAccountJSONRequestBody defines body for UpdateAccount for application/json ContentType.
+type UpdateAccountJSONRequestBody = UpdateAccountData
 
 // Getter for additional properties for OAuthTokenResponse. Returns the specified
 // element and whether it was found
@@ -2283,6 +2355,31 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /oauth/userinfo (the `PostUserInfo` operationId).
 	PostUserInfo(ctx context.Context, reqEditors ...RequestEditorFn) (*OidcUserinfo, error)
+
+	// GetAccount Read the authenticated user
+	//
+	// Send a user access token of this realm that carries the `account` scope. Service tokens are rejected.
+	//
+	// Corresponds with GET /v1/me (the `GetAccount` operationId).
+	GetAccount(ctx context.Context, reqEditors ...RequestEditorFn) (*AccountResponse, error)
+
+	// UpdateAccountWithBody Update the authenticated user
+	//
+	// Changes the name, the preferences and the properties. Fields left out retain their values; the email address and the sign-in methods cannot be changed here. Send a user access token of this realm that carries the `account` scope.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/me (the `UpdateAccount` operationId).
+	UpdateAccountWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AccountResponse, error)
+
+	// UpdateAccount Update the authenticated user
+	//
+	// Changes the name, the preferences and the properties. Fields left out retain their values; the email address and the sign-in methods cannot be changed here. Send a user access token of this realm that carries the `account` scope.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/me (the `UpdateAccount` operationId).
+	UpdateAccount(ctx context.Context, body UpdateAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*AccountResponse, error)
 }
 
 // GetJSONWebKeySet Get public signing keys
@@ -2757,6 +2854,61 @@ func (c *Client) PostUserInfo(ctx context.Context, reqEditors ...RequestEditorFn
 		return nil, err
 	}
 	return transport.Execute[OidcUserinfo](c.Client, req, true, 200)
+}
+
+// GetAccount Read the authenticated user
+//
+// Send a user access token of this realm that carries the `account` scope. Service tokens are rejected.
+//
+// Corresponds with GET /v1/me (the `GetAccount` operationId).
+func (c *Client) GetAccount(ctx context.Context, reqEditors ...RequestEditorFn) (*AccountResponse, error) {
+	req, err := NewGetAccountRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[AccountResponse](c.Client, req, true, 200)
+}
+
+// UpdateAccountWithBody Update the authenticated user
+//
+// Changes the name, the preferences and the properties. Fields left out retain their values; the email address and the sign-in methods cannot be changed here. Send a user access token of this realm that carries the `account` scope.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/me (the `UpdateAccount` operationId).
+func (c *Client) UpdateAccountWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AccountResponse, error) {
+	req, err := NewUpdateAccountRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[AccountResponse](c.Client, req, true, 200)
+}
+
+// UpdateAccount Update the authenticated user
+//
+// Changes the name, the preferences and the properties. Fields left out retain their values; the email address and the sign-in methods cannot be changed here. Send a user access token of this realm that carries the `account` scope.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/me (the `UpdateAccount` operationId).
+func (c *Client) UpdateAccount(ctx context.Context, body UpdateAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*AccountResponse, error) {
+	req, err := NewUpdateAccountRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[AccountResponse](c.Client, req, true, 200)
 }
 
 // NewGetJSONWebKeySetRequest constructs an http.Request for the GetJSONWebKeySet method
@@ -3613,6 +3765,73 @@ func NewPostUserInfoRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetAccountRequest constructs an http.Request for the GetAccount method
+func NewGetAccountRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateAccountRequest calls the generic UpdateAccount builder with application/json body
+func NewUpdateAccountRequest(server string, body UpdateAccountJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAccountRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateAccountRequestWithBody constructs an http.Request for the UpdateAccount method, with any body, and a specified content type
+func NewUpdateAccountRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }

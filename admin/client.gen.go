@@ -19,6 +19,27 @@ import (
 	transport "github.com/use-lock/client-go/internal/transport"
 )
 
+// Defines values for RealmAppearance.
+const (
+	Dark   RealmAppearance = "dark"
+	Light  RealmAppearance = "light"
+	System RealmAppearance = "system"
+)
+
+// Valid indicates whether the value is a known member of the RealmAppearance enum.
+func (e RealmAppearance) Valid() bool {
+	switch e {
+	case Dark:
+		return true
+	case Light:
+		return true
+	case System:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RealmDomainStatus.
 const (
 	RealmDomainStatusMisrouted   RealmDomainStatus = "misrouted"
@@ -45,28 +66,28 @@ func (e RealmDomainStatus) Valid() bool {
 
 // Defines values for ListRealmsParamsSort.
 const (
-	CreatedAt      ListRealmsParamsSort = "created_at"
-	MinusCreatedAt ListRealmsParamsSort = "-created_at"
-	MinusName      ListRealmsParamsSort = "-name"
-	MinusSlug      ListRealmsParamsSort = "-slug"
-	Name           ListRealmsParamsSort = "name"
-	Slug           ListRealmsParamsSort = "slug"
+	ListRealmsParamsSortCreatedAt      ListRealmsParamsSort = "created_at"
+	ListRealmsParamsSortMinusCreatedAt ListRealmsParamsSort = "-created_at"
+	ListRealmsParamsSortMinusName      ListRealmsParamsSort = "-name"
+	ListRealmsParamsSortMinusSlug      ListRealmsParamsSort = "-slug"
+	ListRealmsParamsSortName           ListRealmsParamsSort = "name"
+	ListRealmsParamsSortSlug           ListRealmsParamsSort = "slug"
 )
 
 // Valid indicates whether the value is a known member of the ListRealmsParamsSort enum.
 func (e ListRealmsParamsSort) Valid() bool {
 	switch e {
-	case CreatedAt:
+	case ListRealmsParamsSortCreatedAt:
 		return true
-	case MinusCreatedAt:
+	case ListRealmsParamsSortMinusCreatedAt:
 		return true
-	case MinusName:
+	case ListRealmsParamsSortMinusName:
 		return true
-	case MinusSlug:
+	case ListRealmsParamsSortMinusSlug:
 		return true
-	case Name:
+	case ListRealmsParamsSortName:
 		return true
-	case Slug:
+	case ListRealmsParamsSortSlug:
 		return true
 	default:
 		return false
@@ -247,6 +268,150 @@ func (e UpdateRealm403JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for ListThemeAssetsParamsSort.
+const (
+	ListThemeAssetsParamsSortCreatedAt      ListThemeAssetsParamsSort = "created_at"
+	ListThemeAssetsParamsSortMinusCreatedAt ListThemeAssetsParamsSort = "-created_at"
+	ListThemeAssetsParamsSortMinusName      ListThemeAssetsParamsSort = "-name"
+	ListThemeAssetsParamsSortName           ListThemeAssetsParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the ListThemeAssetsParamsSort enum.
+func (e ListThemeAssetsParamsSort) Valid() bool {
+	switch e {
+	case ListThemeAssetsParamsSortCreatedAt:
+		return true
+	case ListThemeAssetsParamsSortMinusCreatedAt:
+		return true
+	case ListThemeAssetsParamsSortMinusName:
+		return true
+	case ListThemeAssetsParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListThemeAssets401JSONResponseBodyError.
+const (
+	ListThemeAssets401JSONResponseBodyErrorInvalidToken ListThemeAssets401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListThemeAssets401JSONResponseBodyError enum.
+func (e ListThemeAssets401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListThemeAssets401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListThemeAssets403JSONResponseBodyError.
+const (
+	ListThemeAssets403JSONResponseBodyErrorInsufficientScope ListThemeAssets403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListThemeAssets403JSONResponseBodyError enum.
+func (e ListThemeAssets403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListThemeAssets403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteThemeAsset401JSONResponseBodyError.
+const (
+	DeleteThemeAsset401JSONResponseBodyErrorInvalidToken DeleteThemeAsset401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the DeleteThemeAsset401JSONResponseBodyError enum.
+func (e DeleteThemeAsset401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteThemeAsset401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteThemeAsset403JSONResponseBodyError.
+const (
+	DeleteThemeAsset403JSONResponseBodyErrorInsufficientScope DeleteThemeAsset403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the DeleteThemeAsset403JSONResponseBodyError enum.
+func (e DeleteThemeAsset403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteThemeAsset403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetThemeAsset401JSONResponseBodyError.
+const (
+	GetThemeAsset401JSONResponseBodyErrorInvalidToken GetThemeAsset401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the GetThemeAsset401JSONResponseBodyError enum.
+func (e GetThemeAsset401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetThemeAsset401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetThemeAsset403JSONResponseBodyError.
+const (
+	GetThemeAsset403JSONResponseBodyErrorInsufficientScope GetThemeAsset403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the GetThemeAsset403JSONResponseBodyError enum.
+func (e GetThemeAsset403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetThemeAsset403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PutThemeAsset401JSONResponseBodyError.
+const (
+	PutThemeAsset401JSONResponseBodyErrorInvalidToken PutThemeAsset401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the PutThemeAsset401JSONResponseBodyError enum.
+func (e PutThemeAsset401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PutThemeAsset401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PutThemeAsset403JSONResponseBodyError.
+const (
+	PutThemeAsset403JSONResponseBodyErrorInsufficientScope PutThemeAsset403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the PutThemeAsset403JSONResponseBodyError enum.
+func (e PutThemeAsset403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PutThemeAsset403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
 // CreateRealmData defines model for CreateRealmData.
 type CreateRealmData struct {
 	// Domain The domain the realm is served from. Lock checks that it reaches this instance, but keeps the realm either way.
@@ -260,7 +425,13 @@ type CreateRealmData struct {
 
 	// Slug Stable identifier, lowercase and dash separated. It cannot be changed later.
 	Slug string `json:"slug"`
+
+	// Theme How the realm looks to its users. Left out, it looks like the instance.
+	Theme *RealmThemePatch `json:"theme,omitempty"`
 }
+
+// RealmAppearance defines model for RealmAppearance.
+type RealmAppearance string
 
 // RealmCollection defines model for RealmCollection.
 type RealmCollection struct {
@@ -319,6 +490,9 @@ type RealmData struct {
 
 	// Slug Stable identifier of the realm, and its path in this API.
 	Slug string `json:"slug"`
+
+	// Theme How the realm looks to its users.
+	Theme RealmTheme `json:"theme"`
 
 	// UpdatedAt When the realm was last changed.
 	UpdatedAt nullable.Nullable[string] `json:"updated_at,omitempty"`
@@ -414,6 +588,12 @@ type RealmSettings struct {
 
 	// SessionTokenTTL Seconds a session token stays valid before it is refreshed.
 	SessionTokenTTL float32 `json:"session_token_ttl"`
+
+	// Tenancy Whether users are grouped into tenants, each holding its own roles. The master realm never has tenancy.
+	Tenancy *bool `json:"tenancy,omitempty"`
+
+	// TenantOnRegistration Whether a self-registered user gets a personal tenant they own. Only applies with tenancy.
+	TenantOnRegistration *bool `json:"tenant_on_registration,omitempty"`
 
 	// TokenExchange Whether the RFC 8693 token exchange grant is served.
 	TokenExchange bool `json:"token_exchange"`
@@ -511,6 +691,12 @@ type RealmSettingsPatch struct {
 	// SessionTokenTTL Seconds a session token stays valid before it is refreshed.
 	SessionTokenTTL *float32 `json:"session_token_ttl,omitempty"`
 
+	// Tenancy Whether users are grouped into tenants, each holding its own roles. The master realm never has tenancy.
+	Tenancy *bool `json:"tenancy,omitempty"`
+
+	// TenantOnRegistration Whether a self-registered user gets a personal tenant they own. Only applies with tenancy.
+	TenantOnRegistration *bool `json:"tenant_on_registration,omitempty"`
+
 	// TokenExchange Whether the RFC 8693 token exchange grant is served.
 	TokenExchange *bool `json:"token_exchange,omitempty"`
 
@@ -524,6 +710,91 @@ type RealmSettingsPatch struct {
 	TrustedClients *[]string `json:"trusted_clients,omitempty"`
 }
 
+// RealmTheme defines model for RealmTheme.
+type RealmTheme struct {
+	// Appearance `system` lets each visitor choose; `light` and `dark` fix the mode for the whole realm.
+	Appearance *RealmAppearance `json:"appearance,omitempty"`
+
+	// FontFaces The font files the font stacks name.
+	FontFaces *[]RealmThemeFontFace `json:"font_faces,omitempty"`
+
+	// Values The theme settings by name: Lattice tokens such as `--lt-primary` and settings such as `logo-url`.
+	Values *map[string]string `json:"values,omitempty"`
+}
+
+// RealmThemeAssetCollection defines model for RealmThemeAssetCollection.
+type RealmThemeAssetCollection struct {
+	Data  []RealmThemeAssetData `json:"data"`
+	Links []struct {
+		Active bool                      `json:"active"`
+		Label  string                    `json:"label"`
+		URL    nullable.Nullable[string] `json:"url"`
+	} `json:"links"`
+	Meta struct {
+		CurrentPage  int                       `json:"current_page"`
+		FirstPageURL nullable.Nullable[string] `json:"first_page_url"`
+		From         nullable.Nullable[int]    `json:"from"`
+		LastPage     int                       `json:"last_page"`
+		LastPageURL  nullable.Nullable[string] `json:"last_page_url"`
+		NextPageURL  nullable.Nullable[string] `json:"next_page_url"`
+		Path         nullable.Nullable[string] `json:"path"`
+		PerPage      int                       `json:"per_page"`
+		PrevPageURL  nullable.Nullable[string] `json:"prev_page_url"`
+		To           nullable.Nullable[int]    `json:"to"`
+		Total        int                       `json:"total"`
+	} `json:"meta"`
+}
+
+// RealmThemeAssetData defines model for RealmThemeAssetData.
+type RealmThemeAssetData struct {
+	// MimeType The type the file is served with, taken from its name.
+	MimeType string `json:"mime_type"`
+
+	// Name The file's name. A theme setting refers to it as `asset:<name>`.
+	Name string `json:"name"`
+
+	// Sha256 The SHA-256 of the file's contents.
+	Sha256 string `json:"sha256"`
+
+	// Size The file's size in bytes.
+	Size float32 `json:"size"`
+
+	// URL The address the file is served from on the realm's host.
+	URL string `json:"url"`
+}
+
+// RealmThemeAssetResponse defines model for RealmThemeAssetResponse.
+type RealmThemeAssetResponse struct {
+	Data RealmThemeAssetData `json:"data"`
+}
+
+// RealmThemeFontFace defines model for RealmThemeFontFace.
+type RealmThemeFontFace struct {
+	// Family The font family this file belongs to, as the font stack settings name it.
+	Family string `json:"family"`
+
+	// File An `https` URL, or `asset:<name>` for a file uploaded to this realm.
+	File string `json:"file"`
+
+	// Style The style the file holds: `normal` or `italic`.
+	Style *string `json:"style,omitempty"`
+
+	// Weight The weight the file holds, from 1 to 1000.
+	Weight *float32 `json:"weight,omitempty"`
+}
+
+// RealmThemePatch defines model for RealmThemePatch.
+type RealmThemePatch struct {
+	// Appearance `system` lets each visitor choose; `light` and `dark` fix the mode for the whole realm.
+	Appearance *string `json:"appearance,omitempty"`
+
+	// FontFaces The font files the font stacks name. Replaces the whole list.
+	FontFaces *[]RealmThemeFontFace `json:"font_faces,omitempty"`
+
+	// Values Any subset of the theme settings by name. Settings left out keep their value; `null` clears one.
+	Values *map[string]*string `json:"values,omitempty"`
+}
+
 // UpdateRealmData defines model for UpdateRealmData.
 type UpdateRealmData struct {
 	// Domain The domain the realm is served from. Re-pointing it changes the issuer and restarts the domain check.
@@ -534,16 +805,13 @@ type UpdateRealmData struct {
 
 	// Settings Any subset of the realm’s policy; settings left out keep their current value.
 	Settings *RealmSettingsPatch `json:"settings,omitempty"`
+
+	// Theme Any subset of how the realm looks to its users; what is left out keeps its current value.
+	Theme *RealmThemePatch `json:"theme,omitempty"`
 }
 
 // ModelNotFoundException defines model for ModelNotFoundException.
 type ModelNotFoundException struct {
-	// Message Error overview.
-	Message string `json:"message"`
-}
-
-// ThrottleRequestsException defines model for ThrottleRequestsException.
-type ThrottleRequestsException struct {
 	// Message Error overview.
 	Message string `json:"message"`
 }
@@ -616,6 +884,45 @@ type UpdateRealm401JSONResponseBodyError string
 
 // UpdateRealm403JSONResponseBodyError defines parameters for UpdateRealm.
 type UpdateRealm403JSONResponseBodyError string
+
+// ListThemeAssetsParams defines parameters for ListThemeAssets.
+type ListThemeAssetsParams struct {
+	// Sort Available sorts are `name`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.
+	Sort *[]ListThemeAssetsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListThemeAssetsParamsSort defines parameters for ListThemeAssets.
+type ListThemeAssetsParamsSort string
+
+// ListThemeAssets401JSONResponseBodyError defines parameters for ListThemeAssets.
+type ListThemeAssets401JSONResponseBodyError string
+
+// ListThemeAssets403JSONResponseBodyError defines parameters for ListThemeAssets.
+type ListThemeAssets403JSONResponseBodyError string
+
+// DeleteThemeAsset401JSONResponseBodyError defines parameters for DeleteThemeAsset.
+type DeleteThemeAsset401JSONResponseBodyError string
+
+// DeleteThemeAsset403JSONResponseBodyError defines parameters for DeleteThemeAsset.
+type DeleteThemeAsset403JSONResponseBodyError string
+
+// GetThemeAsset401JSONResponseBodyError defines parameters for GetThemeAsset.
+type GetThemeAsset401JSONResponseBodyError string
+
+// GetThemeAsset403JSONResponseBodyError defines parameters for GetThemeAsset.
+type GetThemeAsset403JSONResponseBodyError string
+
+// PutThemeAsset401JSONResponseBodyError defines parameters for PutThemeAsset.
+type PutThemeAsset401JSONResponseBodyError string
+
+// PutThemeAsset403JSONResponseBodyError defines parameters for PutThemeAsset.
+type PutThemeAsset403JSONResponseBodyError string
 
 // CreateRealmJSONRequestBody defines body for CreateRealm for application/json ContentType.
 type CreateRealmJSONRequestBody = CreateRealmData
@@ -762,6 +1069,36 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/realms/{realm} (the `UpdateRealm` operationId).
 	UpdateRealm(ctx context.Context, realm string, body UpdateRealmJSONRequestBody, reqEditors ...RequestEditorFn) (*RealmResponse, error)
+
+	// ListThemeAssets List a realm's theme files
+	//
+	// Corresponds with GET /v1/realms/{realm}/theme-assets (the `ListThemeAssets` operationId).
+	ListThemeAssets(ctx context.Context, realm string, params *ListThemeAssetsParams, reqEditors ...RequestEditorFn) (*RealmThemeAssetCollection, error)
+
+	// DeleteThemeAsset Delete a theme file
+	//
+	// A theme setting that still names the file is left as it is and renders
+	// without it.
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/theme-assets/{name} (the `DeleteThemeAsset` operationId).
+	DeleteThemeAsset(ctx context.Context, realm string, name string, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// GetThemeAsset Show a theme file
+	//
+	// Corresponds with GET /v1/realms/{realm}/theme-assets/{name} (the `GetThemeAsset` operationId).
+	GetThemeAsset(ctx context.Context, realm string, name string, reqEditors ...RequestEditorFn) (*RealmThemeAssetResponse, error)
+
+	// PutThemeAssetWithBody Upload a theme file
+	//
+	// The request body is the file itself. Its name decides its type: PNG, JPEG,
+	// WebP, SVG or WOFF2, up to 5 MB. Uploading the same bytes again changes
+	// nothing, and new bytes replace the file. A theme setting names it as
+	// `asset:<name>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/realms/{realm}/theme-assets/{name} (the `PutThemeAsset` operationId).
+	PutThemeAssetWithBody(ctx context.Context, realm string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RealmThemeAssetResponse, error)
 }
 
 // ListRealms List realms
@@ -898,6 +1235,76 @@ func (c *Client) UpdateRealm(ctx context.Context, realm string, body UpdateRealm
 		return nil, err
 	}
 	return transport.Execute[RealmResponse](c.Client, req, true, 200)
+}
+
+// ListThemeAssets List a realm's theme files
+//
+// Corresponds with GET /v1/realms/{realm}/theme-assets (the `ListThemeAssets` operationId).
+func (c *Client) ListThemeAssets(ctx context.Context, realm string, params *ListThemeAssetsParams, reqEditors ...RequestEditorFn) (*RealmThemeAssetCollection, error) {
+	req, err := NewListThemeAssetsRequest(c.Server, realm, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RealmThemeAssetCollection](c.Client, req, true, 200)
+}
+
+// DeleteThemeAsset Delete a theme file
+//
+// A theme setting that still names the file is left as it is and renders
+// without it.
+//
+// Corresponds with DELETE /v1/realms/{realm}/theme-assets/{name} (the `DeleteThemeAsset` operationId).
+func (c *Client) DeleteThemeAsset(ctx context.Context, realm string, name string, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewDeleteThemeAssetRequest(c.Server, realm, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// GetThemeAsset Show a theme file
+//
+// Corresponds with GET /v1/realms/{realm}/theme-assets/{name} (the `GetThemeAsset` operationId).
+func (c *Client) GetThemeAsset(ctx context.Context, realm string, name string, reqEditors ...RequestEditorFn) (*RealmThemeAssetResponse, error) {
+	req, err := NewGetThemeAssetRequest(c.Server, realm, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RealmThemeAssetResponse](c.Client, req, true, 200)
+}
+
+// PutThemeAssetWithBody Upload a theme file
+//
+// The request body is the file itself. Its name decides its type: PNG, JPEG,
+// WebP, SVG or WOFF2, up to 5 MB. Uploading the same bytes again changes
+// nothing, and new bytes replace the file. A theme setting names it as
+// `asset:<name>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/realms/{realm}/theme-assets/{name} (the `PutThemeAsset` operationId).
+func (c *Client) PutThemeAssetWithBody(ctx context.Context, realm string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RealmThemeAssetResponse, error) {
+	req, err := NewPutThemeAssetRequestWithBody(c.Server, realm, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RealmThemeAssetResponse](c.Client, req, true, 200)
 }
 
 // NewListRealmsRequest constructs an http.Request for the ListRealms method
@@ -1172,6 +1579,216 @@ func NewUpdateRealmRequestWithBody(server string, realm string, contentType stri
 	}
 
 	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListThemeAssetsRequest constructs an http.Request for the ListThemeAssets method
+func NewListThemeAssetsRequest(server string, realm string, params *ListThemeAssetsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/theme-assets", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteThemeAssetRequest constructs an http.Request for the DeleteThemeAsset method
+func NewDeleteThemeAssetRequest(server string, realm string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/theme-assets/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetThemeAssetRequest constructs an http.Request for the GetThemeAsset method
+func NewGetThemeAssetRequest(server string, realm string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/theme-assets/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutThemeAssetRequestWithBody constructs an http.Request for the PutThemeAsset method, with any body, and a specified content type
+func NewPutThemeAssetRequestWithBody(server string, realm string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/theme-assets/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}

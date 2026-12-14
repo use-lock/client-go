@@ -15,6 +15,7 @@ import (
 
 	"github.com/oapi-codegen/nullable"
 	"github.com/oapi-codegen/runtime"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 	lock "github.com/use-lock/client-go"
 	transport "github.com/use-lock/client-go/internal/transport"
 )
@@ -34,6 +35,30 @@ func (e CreateClientDataGrantTypes) Valid() bool {
 	case CreateClientDataGrantTypesClientCredentials:
 		return true
 	case CreateClientDataGrantTypesRefreshToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoleKind.
+const (
+	Realm        RoleKind = "realm"
+	Tenant       RoleKind = "tenant"
+	TenantOwner  RoleKind = "tenant_owner"
+	TenantPreset RoleKind = "tenant_preset"
+)
+
+// Valid indicates whether the value is a known member of the RoleKind enum.
+func (e RoleKind) Valid() bool {
+	switch e {
+	case Realm:
+		return true
+	case Tenant:
+		return true
+	case TenantOwner:
+		return true
+	case TenantPreset:
 		return true
 	default:
 		return false
@@ -526,6 +551,180 @@ func (e UpdateResource403JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for ListRolesParamsSort.
+const (
+	ListRolesParamsSortCreatedAt      ListRolesParamsSort = "created_at"
+	ListRolesParamsSortMinusCreatedAt ListRolesParamsSort = "-created_at"
+	ListRolesParamsSortMinusName      ListRolesParamsSort = "-name"
+	ListRolesParamsSortName           ListRolesParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the ListRolesParamsSort enum.
+func (e ListRolesParamsSort) Valid() bool {
+	switch e {
+	case ListRolesParamsSortCreatedAt:
+		return true
+	case ListRolesParamsSortMinusCreatedAt:
+		return true
+	case ListRolesParamsSortMinusName:
+		return true
+	case ListRolesParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListRoles401JSONResponseBodyError.
+const (
+	ListRoles401JSONResponseBodyErrorInvalidToken ListRoles401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListRoles401JSONResponseBodyError enum.
+func (e ListRoles401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListRoles401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListRoles403JSONResponseBodyError.
+const (
+	ListRoles403JSONResponseBodyErrorInsufficientScope ListRoles403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListRoles403JSONResponseBodyError enum.
+func (e ListRoles403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListRoles403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateRole401JSONResponseBodyError.
+const (
+	CreateRole401JSONResponseBodyErrorInvalidToken CreateRole401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the CreateRole401JSONResponseBodyError enum.
+func (e CreateRole401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateRole401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateRole403JSONResponseBodyError.
+const (
+	CreateRole403JSONResponseBodyErrorInsufficientScope CreateRole403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the CreateRole403JSONResponseBodyError enum.
+func (e CreateRole403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateRole403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteRole401JSONResponseBodyError.
+const (
+	DeleteRole401JSONResponseBodyErrorInvalidToken DeleteRole401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the DeleteRole401JSONResponseBodyError enum.
+func (e DeleteRole401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteRole401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteRole403JSONResponseBodyError.
+const (
+	DeleteRole403JSONResponseBodyErrorInsufficientScope DeleteRole403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the DeleteRole403JSONResponseBodyError enum.
+func (e DeleteRole403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteRole403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetRole401JSONResponseBodyError.
+const (
+	GetRole401JSONResponseBodyErrorInvalidToken GetRole401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the GetRole401JSONResponseBodyError enum.
+func (e GetRole401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetRole401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetRole403JSONResponseBodyError.
+const (
+	GetRole403JSONResponseBodyErrorInsufficientScope GetRole403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the GetRole403JSONResponseBodyError enum.
+func (e GetRole403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetRole403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateRole401JSONResponseBodyError.
+const (
+	UpdateRole401JSONResponseBodyErrorInvalidToken UpdateRole401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the UpdateRole401JSONResponseBodyError enum.
+func (e UpdateRole401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UpdateRole401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateRole403JSONResponseBodyError.
+const (
+	UpdateRole403JSONResponseBodyErrorInsufficientScope UpdateRole403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the UpdateRole403JSONResponseBodyError enum.
+func (e UpdateRole403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UpdateRole403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListSocialProvidersParamsSort.
 const (
 	ListSocialProvidersParamsSortCreatedAt      ListSocialProvidersParamsSort = "created_at"
@@ -706,6 +905,816 @@ func (e UpdateSocialProvider403JSONResponseBodyError) Valid() bool {
 	}
 }
 
+// Defines values for ListTenantsParamsSort.
+const (
+	ListTenantsParamsSortCreatedAt      ListTenantsParamsSort = "created_at"
+	ListTenantsParamsSortMinusCreatedAt ListTenantsParamsSort = "-created_at"
+	ListTenantsParamsSortMinusName      ListTenantsParamsSort = "-name"
+	ListTenantsParamsSortMinusSlug      ListTenantsParamsSort = "-slug"
+	ListTenantsParamsSortName           ListTenantsParamsSort = "name"
+	ListTenantsParamsSortSlug           ListTenantsParamsSort = "slug"
+)
+
+// Valid indicates whether the value is a known member of the ListTenantsParamsSort enum.
+func (e ListTenantsParamsSort) Valid() bool {
+	switch e {
+	case ListTenantsParamsSortCreatedAt:
+		return true
+	case ListTenantsParamsSortMinusCreatedAt:
+		return true
+	case ListTenantsParamsSortMinusName:
+		return true
+	case ListTenantsParamsSortMinusSlug:
+		return true
+	case ListTenantsParamsSortName:
+		return true
+	case ListTenantsParamsSortSlug:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTenants401JSONResponseBodyError.
+const (
+	ListTenants401JSONResponseBodyErrorInvalidToken ListTenants401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListTenants401JSONResponseBodyError enum.
+func (e ListTenants401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListTenants401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTenants403JSONResponseBodyError.
+const (
+	ListTenants403JSONResponseBodyErrorInsufficientScope ListTenants403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListTenants403JSONResponseBodyError enum.
+func (e ListTenants403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListTenants403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateTenant401JSONResponseBodyError.
+const (
+	CreateTenant401JSONResponseBodyErrorInvalidToken CreateTenant401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the CreateTenant401JSONResponseBodyError enum.
+func (e CreateTenant401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateTenant401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateTenant403JSONResponseBodyError.
+const (
+	CreateTenant403JSONResponseBodyErrorInsufficientScope CreateTenant403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the CreateTenant403JSONResponseBodyError enum.
+func (e CreateTenant403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateTenant403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteTenant401JSONResponseBodyError.
+const (
+	DeleteTenant401JSONResponseBodyErrorInvalidToken DeleteTenant401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the DeleteTenant401JSONResponseBodyError enum.
+func (e DeleteTenant401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteTenant401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteTenant403JSONResponseBodyError.
+const (
+	DeleteTenant403JSONResponseBodyErrorInsufficientScope DeleteTenant403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the DeleteTenant403JSONResponseBodyError enum.
+func (e DeleteTenant403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteTenant403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTenant401JSONResponseBodyError.
+const (
+	GetTenant401JSONResponseBodyErrorInvalidToken GetTenant401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the GetTenant401JSONResponseBodyError enum.
+func (e GetTenant401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetTenant401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTenant403JSONResponseBodyError.
+const (
+	GetTenant403JSONResponseBodyErrorInsufficientScope GetTenant403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the GetTenant403JSONResponseBodyError enum.
+func (e GetTenant403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetTenant403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateTenant401JSONResponseBodyError.
+const (
+	UpdateTenant401JSONResponseBodyErrorInvalidToken UpdateTenant401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the UpdateTenant401JSONResponseBodyError enum.
+func (e UpdateTenant401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UpdateTenant401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateTenant403JSONResponseBodyError.
+const (
+	UpdateTenant403JSONResponseBodyErrorInsufficientScope UpdateTenant403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the UpdateTenant403JSONResponseBodyError enum.
+func (e UpdateTenant403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UpdateTenant403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTenantMembersParamsSort.
+const (
+	ListTenantMembersParamsSortCreatedAt      ListTenantMembersParamsSort = "created_at"
+	ListTenantMembersParamsSortMinusCreatedAt ListTenantMembersParamsSort = "-created_at"
+)
+
+// Valid indicates whether the value is a known member of the ListTenantMembersParamsSort enum.
+func (e ListTenantMembersParamsSort) Valid() bool {
+	switch e {
+	case ListTenantMembersParamsSortCreatedAt:
+		return true
+	case ListTenantMembersParamsSortMinusCreatedAt:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTenantMembers401JSONResponseBodyError.
+const (
+	ListTenantMembers401JSONResponseBodyErrorInvalidToken ListTenantMembers401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListTenantMembers401JSONResponseBodyError enum.
+func (e ListTenantMembers401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListTenantMembers401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTenantMembers403JSONResponseBodyError.
+const (
+	ListTenantMembers403JSONResponseBodyErrorInsufficientScope ListTenantMembers403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListTenantMembers403JSONResponseBodyError enum.
+func (e ListTenantMembers403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListTenantMembers403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteTenantMember401JSONResponseBodyError.
+const (
+	DeleteTenantMember401JSONResponseBodyErrorInvalidToken DeleteTenantMember401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the DeleteTenantMember401JSONResponseBodyError enum.
+func (e DeleteTenantMember401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteTenantMember401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteTenantMember403JSONResponseBodyError.
+const (
+	DeleteTenantMember403JSONResponseBodyErrorInsufficientScope DeleteTenantMember403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the DeleteTenantMember403JSONResponseBodyError enum.
+func (e DeleteTenantMember403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteTenantMember403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTenantMember401JSONResponseBodyError.
+const (
+	GetTenantMember401JSONResponseBodyErrorInvalidToken GetTenantMember401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the GetTenantMember401JSONResponseBodyError enum.
+func (e GetTenantMember401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetTenantMember401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetTenantMember403JSONResponseBodyError.
+const (
+	GetTenantMember403JSONResponseBodyErrorInsufficientScope GetTenantMember403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the GetTenantMember403JSONResponseBodyError enum.
+func (e GetTenantMember403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetTenantMember403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PutTenantMember401JSONResponseBodyError.
+const (
+	PutTenantMember401JSONResponseBodyErrorInvalidToken PutTenantMember401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the PutTenantMember401JSONResponseBodyError enum.
+func (e PutTenantMember401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PutTenantMember401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PutTenantMember403JSONResponseBodyError.
+const (
+	PutTenantMember403JSONResponseBodyErrorInsufficientScope PutTenantMember403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the PutTenantMember403JSONResponseBodyError enum.
+func (e PutTenantMember403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case PutTenantMember403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUsersParamsSort.
+const (
+	ListUsersParamsSortCreatedAt      ListUsersParamsSort = "created_at"
+	ListUsersParamsSortEmail          ListUsersParamsSort = "email"
+	ListUsersParamsSortMinusCreatedAt ListUsersParamsSort = "-created_at"
+	ListUsersParamsSortMinusEmail     ListUsersParamsSort = "-email"
+	ListUsersParamsSortMinusName      ListUsersParamsSort = "-name"
+	ListUsersParamsSortName           ListUsersParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the ListUsersParamsSort enum.
+func (e ListUsersParamsSort) Valid() bool {
+	switch e {
+	case ListUsersParamsSortCreatedAt:
+		return true
+	case ListUsersParamsSortEmail:
+		return true
+	case ListUsersParamsSortMinusCreatedAt:
+		return true
+	case ListUsersParamsSortMinusEmail:
+		return true
+	case ListUsersParamsSortMinusName:
+		return true
+	case ListUsersParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUsers401JSONResponseBodyError.
+const (
+	ListUsers401JSONResponseBodyErrorInvalidToken ListUsers401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListUsers401JSONResponseBodyError enum.
+func (e ListUsers401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListUsers401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUsers403JSONResponseBodyError.
+const (
+	ListUsers403JSONResponseBodyErrorInsufficientScope ListUsers403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListUsers403JSONResponseBodyError enum.
+func (e ListUsers403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListUsers403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateUser401JSONResponseBodyError.
+const (
+	CreateUser401JSONResponseBodyErrorInvalidToken CreateUser401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the CreateUser401JSONResponseBodyError enum.
+func (e CreateUser401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateUser401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateUser403JSONResponseBodyError.
+const (
+	CreateUser403JSONResponseBodyErrorInsufficientScope CreateUser403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the CreateUser403JSONResponseBodyError enum.
+func (e CreateUser403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case CreateUser403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteUser401JSONResponseBodyError.
+const (
+	DeleteUser401JSONResponseBodyErrorInvalidToken DeleteUser401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the DeleteUser401JSONResponseBodyError enum.
+func (e DeleteUser401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteUser401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteUser403JSONResponseBodyError.
+const (
+	DeleteUser403JSONResponseBodyErrorInsufficientScope DeleteUser403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the DeleteUser403JSONResponseBodyError enum.
+func (e DeleteUser403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case DeleteUser403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetUser401JSONResponseBodyError.
+const (
+	GetUser401JSONResponseBodyErrorInvalidToken GetUser401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the GetUser401JSONResponseBodyError enum.
+func (e GetUser401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetUser401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetUser403JSONResponseBodyError.
+const (
+	GetUser403JSONResponseBodyErrorInsufficientScope GetUser403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the GetUser403JSONResponseBodyError enum.
+func (e GetUser403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case GetUser403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateUser401JSONResponseBodyError.
+const (
+	UpdateUser401JSONResponseBodyErrorInvalidToken UpdateUser401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the UpdateUser401JSONResponseBodyError enum.
+func (e UpdateUser401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UpdateUser401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateUser403JSONResponseBodyError.
+const (
+	UpdateUser403JSONResponseBodyErrorInsufficientScope UpdateUser403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the UpdateUser403JSONResponseBodyError enum.
+func (e UpdateUser403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UpdateUser403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnblockUser401JSONResponseBodyError.
+const (
+	UnblockUser401JSONResponseBodyErrorInvalidToken UnblockUser401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the UnblockUser401JSONResponseBodyError enum.
+func (e UnblockUser401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UnblockUser401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnblockUser403JSONResponseBodyError.
+const (
+	UnblockUser403JSONResponseBodyErrorInsufficientScope UnblockUser403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the UnblockUser403JSONResponseBodyError enum.
+func (e UnblockUser403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case UnblockUser403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BlockUser401JSONResponseBodyError.
+const (
+	BlockUser401JSONResponseBodyErrorInvalidToken BlockUser401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the BlockUser401JSONResponseBodyError enum.
+func (e BlockUser401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case BlockUser401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BlockUser403JSONResponseBodyError.
+const (
+	BlockUser403JSONResponseBodyErrorInsufficientScope BlockUser403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the BlockUser403JSONResponseBodyError enum.
+func (e BlockUser403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case BlockUser403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResetUserMfa401JSONResponseBodyError.
+const (
+	ResetUserMfa401JSONResponseBodyErrorInvalidToken ResetUserMfa401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ResetUserMfa401JSONResponseBodyError enum.
+func (e ResetUserMfa401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ResetUserMfa401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResetUserMfa403JSONResponseBodyError.
+const (
+	ResetUserMfa403JSONResponseBodyErrorInsufficientScope ResetUserMfa403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ResetUserMfa403JSONResponseBodyError enum.
+func (e ResetUserMfa403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ResetUserMfa403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendUserPasswordReset401JSONResponseBodyError.
+const (
+	SendUserPasswordReset401JSONResponseBodyErrorInvalidToken SendUserPasswordReset401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the SendUserPasswordReset401JSONResponseBodyError enum.
+func (e SendUserPasswordReset401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case SendUserPasswordReset401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendUserPasswordReset403JSONResponseBodyError.
+const (
+	SendUserPasswordReset403JSONResponseBodyErrorInsufficientScope SendUserPasswordReset403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the SendUserPasswordReset403JSONResponseBodyError enum.
+func (e SendUserPasswordReset403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case SendUserPasswordReset403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUserRolesParamsSort.
+const (
+	ListUserRolesParamsSortCreatedAt      ListUserRolesParamsSort = "created_at"
+	ListUserRolesParamsSortMinusCreatedAt ListUserRolesParamsSort = "-created_at"
+	ListUserRolesParamsSortMinusName      ListUserRolesParamsSort = "-name"
+	ListUserRolesParamsSortName           ListUserRolesParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the ListUserRolesParamsSort enum.
+func (e ListUserRolesParamsSort) Valid() bool {
+	switch e {
+	case ListUserRolesParamsSortCreatedAt:
+		return true
+	case ListUserRolesParamsSortMinusCreatedAt:
+		return true
+	case ListUserRolesParamsSortMinusName:
+		return true
+	case ListUserRolesParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUserRoles401JSONResponseBodyError.
+const (
+	ListUserRoles401JSONResponseBodyErrorInvalidToken ListUserRoles401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListUserRoles401JSONResponseBodyError enum.
+func (e ListUserRoles401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListUserRoles401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUserRoles403JSONResponseBodyError.
+const (
+	ListUserRoles403JSONResponseBodyErrorInsufficientScope ListUserRoles403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListUserRoles403JSONResponseBodyError enum.
+func (e ListUserRoles403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListUserRoles403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncUserRoles401JSONResponseBodyError.
+const (
+	SyncUserRoles401JSONResponseBodyErrorInvalidToken SyncUserRoles401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the SyncUserRoles401JSONResponseBodyError enum.
+func (e SyncUserRoles401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case SyncUserRoles401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SyncUserRoles403JSONResponseBodyError.
+const (
+	SyncUserRoles403JSONResponseBodyErrorInsufficientScope SyncUserRoles403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the SyncUserRoles403JSONResponseBodyError enum.
+func (e SyncUserRoles403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case SyncUserRoles403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RevokeUserSessions401JSONResponseBodyError.
+const (
+	RevokeUserSessions401JSONResponseBodyErrorInvalidToken RevokeUserSessions401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the RevokeUserSessions401JSONResponseBodyError enum.
+func (e RevokeUserSessions401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case RevokeUserSessions401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RevokeUserSessions403JSONResponseBodyError.
+const (
+	RevokeUserSessions403JSONResponseBodyErrorInsufficientScope RevokeUserSessions403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the RevokeUserSessions403JSONResponseBodyError enum.
+func (e RevokeUserSessions403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case RevokeUserSessions403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUserTenantsParamsSort.
+const (
+	ListUserTenantsParamsSortCreatedAt      ListUserTenantsParamsSort = "created_at"
+	ListUserTenantsParamsSortMinusCreatedAt ListUserTenantsParamsSort = "-created_at"
+)
+
+// Valid indicates whether the value is a known member of the ListUserTenantsParamsSort enum.
+func (e ListUserTenantsParamsSort) Valid() bool {
+	switch e {
+	case ListUserTenantsParamsSortCreatedAt:
+		return true
+	case ListUserTenantsParamsSortMinusCreatedAt:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUserTenants401JSONResponseBodyError.
+const (
+	ListUserTenants401JSONResponseBodyErrorInvalidToken ListUserTenants401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the ListUserTenants401JSONResponseBodyError enum.
+func (e ListUserTenants401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListUserTenants401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListUserTenants403JSONResponseBodyError.
+const (
+	ListUserTenants403JSONResponseBodyErrorInsufficientScope ListUserTenants403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the ListUserTenants403JSONResponseBodyError enum.
+func (e ListUserTenants403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case ListUserTenants403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendUserVerification401JSONResponseBodyError.
+const (
+	SendUserVerification401JSONResponseBodyErrorInvalidToken SendUserVerification401JSONResponseBodyError = "invalid_token"
+)
+
+// Valid indicates whether the value is a known member of the SendUserVerification401JSONResponseBodyError enum.
+func (e SendUserVerification401JSONResponseBodyError) Valid() bool {
+	switch e {
+	case SendUserVerification401JSONResponseBodyErrorInvalidToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SendUserVerification403JSONResponseBodyError.
+const (
+	SendUserVerification403JSONResponseBodyErrorInsufficientScope SendUserVerification403JSONResponseBodyError = "insufficient_scope"
+)
+
+// Valid indicates whether the value is a known member of the SendUserVerification403JSONResponseBodyError enum.
+func (e SendUserVerification403JSONResponseBodyError) Valid() bool {
+	switch e {
+	case SendUserVerification403JSONResponseBodyErrorInsufficientScope:
+		return true
+	default:
+		return false
+	}
+}
+
 // ClientCollection defines model for ClientCollection.
 type ClientCollection struct {
 	Data  []ClientData `json:"data"`
@@ -801,7 +1810,7 @@ type ClientSecretResponse struct {
 
 // CreateClientData defines model for CreateClientData.
 type CreateClientData struct {
-	// AllowedAudiences The RFC 8707 resources the client may request tokens for, each spelled exactly as the client sends it in `resource` and as it appears in the token's `aud`: the realm's issuer, or a registered resource's identifier resolved against it — a path-relative identifier such as `/docpipe` becomes the issuer with that path appended, an absolute one stays as it is.
+	// AllowedAudiences The RFC 8707 resources the client may request tokens for, each spelled exactly as the client sends it in `resource` and as it appears in the token's `aud`: the realm's issuer, or a registered resource's identifier resolved against it — a relative identifier, a bare path segment such as `docpipe`, becomes the issuer with `/docpipe` appended, an absolute one stays as it is.
 	AllowedAudiences *[]string `json:"allowed_audiences,omitempty"`
 
 	// BackchannelLogoutURI Where a back-channel logout token is delivered.
@@ -853,6 +1862,27 @@ type CreateResourceScopeData struct {
 	Value string `json:"value"`
 }
 
+// CreateRoleData defines model for CreateRoleData.
+type CreateRoleData struct {
+	// Description What the role is for.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// Kind Where the role applies: `realm` across the realm, `tenant_preset` in every tenant, `tenant_owner` in every tenant and given to its creator, `tenant` in one tenant. The tenant kinds need a realm with tenancy.
+	Kind *RoleKind `json:"kind,omitempty"`
+
+	// Name Name of the role, unique within the realm, or within its tenant for a tenant role.
+	Name string `json:"name"`
+
+	// Resources UUIDs of the realm's resources the role grants every scope of, including scopes declared later.
+	Resources *[]string `json:"resources,omitempty"`
+
+	// Scopes Scope values of the realm's resources the role grants.
+	Scopes *[]string `json:"scopes,omitempty"`
+
+	// Tenant UUID of the tenant a `tenant` role belongs to.
+	Tenant *openapi_types.UUID `json:"tenant,omitempty"`
+}
+
 // CreateSocialProviderData defines model for CreateSocialProviderData.
 type CreateSocialProviderData struct {
 	// Config Credentials required by the selected driver.
@@ -866,6 +1896,42 @@ type CreateSocialProviderData struct {
 
 	// Key Immutable provider key used in callback URLs and linked accounts.
 	Key string `json:"key"`
+}
+
+// CreateTenantData defines model for CreateTenantData.
+type CreateTenantData struct {
+	// Name Human readable name of the tenant.
+	Name string `json:"name"`
+
+	// Owner UUID of a user of the realm who becomes the first member and holds the realm's owner presets in the tenant.
+	Owner *openapi_types.UUID `json:"owner,omitempty"`
+
+	// Slug Lowercase slug, unique within the realm, that names the tenant in the `tenant:{slug}` scope. Derived from the name when left out.
+	Slug *string `json:"slug,omitempty"`
+}
+
+// CreateUserData defines model for CreateUserData.
+type CreateUserData struct {
+	// Email Email address, unique within the realm.
+	Email openapi_types.Email `json:"email"`
+
+	// Locale Preferred language, one of the locales Lock ships.
+	Locale *string `json:"locale,omitempty"`
+
+	// Name Display name of the user.
+	Name string `json:"name"`
+
+	// Password Initial password, checked against the realm's password policy. Without one the user is invited by email to choose their own.
+	Password *string `json:"password,omitempty"`
+
+	// Properties Free-form JSON object for the application's own user properties, at most 16 KB.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// Timezone Preferred IANA time zone.
+	Timezone *string `json:"timezone,omitempty"`
+
+	// Verified Whether the email address counts as verified.
+	Verified *bool `json:"verified,omitempty"`
 }
 
 // CreatedClientData defines model for CreatedClientData.
@@ -960,6 +2026,88 @@ type ResourceScopeData struct {
 	// Value Scope value, unique within its resource.
 	Value string `json:"value"`
 }
+
+// RoleCollection defines model for RoleCollection.
+type RoleCollection struct {
+	Data  []RoleData `json:"data"`
+	Links []struct {
+		Active bool                      `json:"active"`
+		Label  string                    `json:"label"`
+		URL    nullable.Nullable[string] `json:"url"`
+	} `json:"links"`
+	Meta struct {
+		CurrentPage  int                       `json:"current_page"`
+		FirstPageURL nullable.Nullable[string] `json:"first_page_url"`
+		From         nullable.Nullable[int]    `json:"from"`
+		LastPage     int                       `json:"last_page"`
+		LastPageURL  nullable.Nullable[string] `json:"last_page_url"`
+		NextPageURL  nullable.Nullable[string] `json:"next_page_url"`
+		Path         nullable.Nullable[string] `json:"path"`
+		PerPage      int                       `json:"per_page"`
+		PrevPageURL  nullable.Nullable[string] `json:"prev_page_url"`
+		To           nullable.Nullable[int]    `json:"to"`
+		Total        int                       `json:"total"`
+	} `json:"meta"`
+}
+
+// RoleData defines model for RoleData.
+type RoleData struct {
+	// CreatedAt When the role was created.
+	CreatedAt nullable.Nullable[string] `json:"created_at,omitempty"`
+
+	// Description What the role is for.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// ID The UUID of the role, used in this API’s paths.
+	ID string `json:"id"`
+
+	// Kind Where the role applies.
+	Kind RoleKind `json:"kind"`
+
+	// Name Name of the role.
+	Name string `json:"name"`
+
+	// Protected Whether the role is reconciled on deploy and cannot be changed through this API.
+	Protected bool `json:"protected"`
+
+	// Realm The slug of the realm the role belongs to.
+	Realm string `json:"realm"`
+
+	// Resources UUIDs of the resources the role grants every scope of.
+	Resources []string `json:"resources"`
+
+	// Scopes Scope values the role grants, sorted.
+	Scopes []string `json:"scopes"`
+
+	// Tenant UUID of the tenant a `tenant` role belongs to.
+	Tenant nullable.Nullable[string] `json:"tenant,omitempty"`
+
+	// UpdatedAt When the role was last changed.
+	UpdatedAt nullable.Nullable[string] `json:"updated_at,omitempty"`
+}
+
+// RoleKind Where a role applies. A realm role is held across the whole realm. The tenant kinds only count inside a tenant: a preset is offered in every tenant of the realm without being copied, so a change to its scopes reaches all of them at once, the owner preset is the one a tenant's creator receives, and a tenant role belongs to exactly one tenant.
+type RoleKind string
+
+// RoleReference defines model for RoleReference.
+type RoleReference struct {
+	// ID The UUID of the role.
+	ID string `json:"id"`
+
+	// Name Name of the role.
+	Name string `json:"name"`
+}
+
+// RoleResponse defines model for RoleResponse.
+type RoleResponse struct {
+	Data RoleData `json:"data"`
+}
+
+// SendUserPasswordResetResult defines model for SendUserPasswordResetResult.
+type SendUserPasswordResetResult = string
+
+// SendUserVerificationResult defines model for SendUserVerificationResult.
+type SendUserVerificationResult = string
 
 // SocialProviderCollection defines model for SocialProviderCollection.
 type SocialProviderCollection struct {
@@ -1058,6 +2206,113 @@ type SocialProviderResponse struct {
 	Data SocialProviderData `json:"data"`
 }
 
+// SyncUserRolesData defines model for SyncUserRolesData.
+type SyncUserRolesData struct {
+	// Roles UUIDs of the realm-wide roles the user holds afterwards. Roles left out are taken away; an empty list takes all of them away.
+	Roles *[]openapi_types.UUID `json:"roles,omitempty"`
+}
+
+// TenantCollection defines model for TenantCollection.
+type TenantCollection struct {
+	Data  []TenantData `json:"data"`
+	Links []struct {
+		Active bool                      `json:"active"`
+		Label  string                    `json:"label"`
+		URL    nullable.Nullable[string] `json:"url"`
+	} `json:"links"`
+	Meta struct {
+		CurrentPage  int                       `json:"current_page"`
+		FirstPageURL nullable.Nullable[string] `json:"first_page_url"`
+		From         nullable.Nullable[int]    `json:"from"`
+		LastPage     int                       `json:"last_page"`
+		LastPageURL  nullable.Nullable[string] `json:"last_page_url"`
+		NextPageURL  nullable.Nullable[string] `json:"next_page_url"`
+		Path         nullable.Nullable[string] `json:"path"`
+		PerPage      int                       `json:"per_page"`
+		PrevPageURL  nullable.Nullable[string] `json:"prev_page_url"`
+		To           nullable.Nullable[int]    `json:"to"`
+		Total        int                       `json:"total"`
+	} `json:"meta"`
+}
+
+// TenantData defines model for TenantData.
+type TenantData struct {
+	// CreatedAt When the tenant was created.
+	CreatedAt nullable.Nullable[string] `json:"created_at,omitempty"`
+
+	// ID The UUID of the tenant, used in this API’s paths.
+	ID string `json:"id"`
+
+	// Members How many users belong to the tenant.
+	Members float32 `json:"members"`
+
+	// Name Human readable name of the tenant.
+	Name string `json:"name"`
+
+	// Personal Whether the tenant was created for a user at registration.
+	Personal bool `json:"personal"`
+
+	// Realm The slug of the realm the tenant belongs to.
+	Realm string `json:"realm"`
+
+	// Slug Slug that names the tenant in the `tenant:{slug}` scope.
+	Slug string `json:"slug"`
+
+	// UpdatedAt When the tenant was last changed.
+	UpdatedAt nullable.Nullable[string] `json:"updated_at,omitempty"`
+}
+
+// TenantMemberCollection defines model for TenantMemberCollection.
+type TenantMemberCollection struct {
+	Data  []TenantMemberData `json:"data"`
+	Links []struct {
+		Active bool                      `json:"active"`
+		Label  string                    `json:"label"`
+		URL    nullable.Nullable[string] `json:"url"`
+	} `json:"links"`
+	Meta struct {
+		CurrentPage  int                       `json:"current_page"`
+		FirstPageURL nullable.Nullable[string] `json:"first_page_url"`
+		From         nullable.Nullable[int]    `json:"from"`
+		LastPage     int                       `json:"last_page"`
+		LastPageURL  nullable.Nullable[string] `json:"last_page_url"`
+		NextPageURL  nullable.Nullable[string] `json:"next_page_url"`
+		Path         nullable.Nullable[string] `json:"path"`
+		PerPage      int                       `json:"per_page"`
+		PrevPageURL  nullable.Nullable[string] `json:"prev_page_url"`
+		To           nullable.Nullable[int]    `json:"to"`
+		Total        int                       `json:"total"`
+	} `json:"meta"`
+}
+
+// TenantMemberData defines model for TenantMemberData.
+type TenantMemberData struct {
+	// CreatedAt When the user joined the tenant.
+	CreatedAt nullable.Nullable[string] `json:"created_at,omitempty"`
+
+	// Email Email address of the user.
+	Email string `json:"email"`
+
+	// Name Display name of the user.
+	Name string `json:"name"`
+
+	// Roles Roles the user holds in the tenant, sorted by name.
+	Roles []RoleReference `json:"roles"`
+
+	// User The UUID of the user, used in this API’s paths.
+	User string `json:"user"`
+}
+
+// TenantMemberResponse defines model for TenantMemberResponse.
+type TenantMemberResponse struct {
+	Data TenantMemberData `json:"data"`
+}
+
+// TenantResponse defines model for TenantResponse.
+type TenantResponse struct {
+	Data TenantData `json:"data"`
+}
+
 // TokenEndpointAuthMethod RFC 7591 §2 / OIDC Registration §2: how a client authenticates at the token, introspection and revocation endpoints. Enforced exactly: a client registered for one method is refused when it presents another.
 type TokenEndpointAuthMethod string
 
@@ -1094,6 +2349,12 @@ type UpdateClientData struct {
 // UpdateClientDataGrantTypes defines model for UpdateClientData.GrantTypes.
 type UpdateClientDataGrantTypes string
 
+// UpdateMembershipData defines model for UpdateMembershipData.
+type UpdateMembershipData struct {
+	// Roles UUIDs of the roles the member holds in the tenant: the realm's tenant presets and owner presets, or roles of this tenant. Replaces the current set; left out or empty, the member holds no role.
+	Roles nullable.Nullable[[]string] `json:"roles,omitempty"`
+}
+
 // UpdateResourceData defines model for UpdateResourceData.
 type UpdateResourceData struct {
 	// Identifier A path relative to the realm issuer, or an absolute URI with a host and no fragment.
@@ -1106,6 +2367,21 @@ type UpdateResourceData struct {
 	Scopes *[]ResourceScopeChangeData `json:"scopes,omitempty"`
 }
 
+// UpdateRoleData defines model for UpdateRoleData.
+type UpdateRoleData struct {
+	// Description What the role is for.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// Name Name of the role.
+	Name *string `json:"name,omitempty"`
+
+	// Resources UUIDs of resources the role grants every scope of. Replaces the current set.
+	Resources *[]string `json:"resources,omitempty"`
+
+	// Scopes Scope values the role grants. Replaces the current set.
+	Scopes *[]string `json:"scopes,omitempty"`
+}
+
 // UpdateSocialProviderData defines model for UpdateSocialProviderData.
 type UpdateSocialProviderData struct {
 	// Config Credentials to replace. Omitted values and blank secrets keep their stored value.
@@ -1115,14 +2391,149 @@ type UpdateSocialProviderData struct {
 	Enabled *bool `json:"enabled,omitempty"`
 }
 
-// ModelNotFoundException defines model for ModelNotFoundException.
-type ModelNotFoundException struct {
-	// Message Error overview.
-	Message string `json:"message"`
+// UpdateTenantData defines model for UpdateTenantData.
+type UpdateTenantData struct {
+	// Name Human readable name of the tenant.
+	Name *string `json:"name,omitempty"`
+
+	// Slug Lowercase slug, unique within the realm. Tokens already issued keep the old `tenant:{slug}` scope until they are refreshed.
+	Slug *string `json:"slug,omitempty"`
 }
 
-// ThrottleRequestsException defines model for ThrottleRequestsException.
-type ThrottleRequestsException struct {
+// UpdateUserData defines model for UpdateUserData.
+type UpdateUserData struct {
+	// Email Email address, unique within the realm.
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Locale Preferred language, one of the locales Lock ships. `null` falls back to the default.
+	Locale nullable.Nullable[string] `json:"locale,omitempty"`
+
+	// Name Display name of the user.
+	Name *string `json:"name,omitempty"`
+
+	// Properties A JSON merge patch (RFC 7396) for the user's properties: keys set to `null` are removed, objects merge, other values replace.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// Timezone Preferred IANA time zone. `null` falls back to the default.
+	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`
+
+	// Verified Whether the email address counts as verified.
+	Verified *bool `json:"verified,omitempty"`
+}
+
+// UserCollection defines model for UserCollection.
+type UserCollection struct {
+	Data  []UserData `json:"data"`
+	Links []struct {
+		Active bool                      `json:"active"`
+		Label  string                    `json:"label"`
+		URL    nullable.Nullable[string] `json:"url"`
+	} `json:"links"`
+	Meta struct {
+		CurrentPage  int                       `json:"current_page"`
+		FirstPageURL nullable.Nullable[string] `json:"first_page_url"`
+		From         nullable.Nullable[int]    `json:"from"`
+		LastPage     int                       `json:"last_page"`
+		LastPageURL  nullable.Nullable[string] `json:"last_page_url"`
+		NextPageURL  nullable.Nullable[string] `json:"next_page_url"`
+		Path         nullable.Nullable[string] `json:"path"`
+		PerPage      int                       `json:"per_page"`
+		PrevPageURL  nullable.Nullable[string] `json:"prev_page_url"`
+		To           nullable.Nullable[int]    `json:"to"`
+		Total        int                       `json:"total"`
+	} `json:"meta"`
+}
+
+// UserData defines model for UserData.
+type UserData struct {
+	// BlockedAt When the user was blocked. A blocked user cannot sign in.
+	BlockedAt nullable.Nullable[string] `json:"blocked_at,omitempty"`
+
+	// CreatedAt When the user was created.
+	CreatedAt nullable.Nullable[string] `json:"created_at,omitempty"`
+
+	// Email Email address of the user.
+	Email string `json:"email"`
+
+	// EmailVerifiedAt When the email address was verified.
+	EmailVerifiedAt nullable.Nullable[string] `json:"email_verified_at,omitempty"`
+
+	// ID The UUID of the user, used in this API’s paths.
+	ID string `json:"id"`
+
+	// Locale Preferred language.
+	Locale nullable.Nullable[string] `json:"locale,omitempty"`
+
+	// Mfa Whether the user has a confirmed authenticator app or a passkey.
+	Mfa bool `json:"mfa"`
+
+	// Name Display name of the user.
+	Name string `json:"name"`
+
+	// Properties Free-form JSON object the user and administrators keep on the account.
+	Properties map[string]interface{} `json:"properties"`
+
+	// Realm The slug of the realm the user belongs to.
+	Realm string `json:"realm"`
+
+	// Roles Realm-wide roles the user holds, sorted by name. Tenant roles are listed with the tenant memberships.
+	Roles []RoleReference `json:"roles"`
+
+	// Timezone Preferred IANA time zone.
+	Timezone nullable.Nullable[string] `json:"timezone,omitempty"`
+
+	// UpdatedAt When the user was last changed.
+	UpdatedAt nullable.Nullable[string] `json:"updated_at,omitempty"`
+}
+
+// UserMembershipCollection defines model for UserMembershipCollection.
+type UserMembershipCollection struct {
+	Data  []UserMembershipData `json:"data"`
+	Links []struct {
+		Active bool                      `json:"active"`
+		Label  string                    `json:"label"`
+		URL    nullable.Nullable[string] `json:"url"`
+	} `json:"links"`
+	Meta struct {
+		CurrentPage  int                       `json:"current_page"`
+		FirstPageURL nullable.Nullable[string] `json:"first_page_url"`
+		From         nullable.Nullable[int]    `json:"from"`
+		LastPage     int                       `json:"last_page"`
+		LastPageURL  nullable.Nullable[string] `json:"last_page_url"`
+		NextPageURL  nullable.Nullable[string] `json:"next_page_url"`
+		Path         nullable.Nullable[string] `json:"path"`
+		PerPage      int                       `json:"per_page"`
+		PrevPageURL  nullable.Nullable[string] `json:"prev_page_url"`
+		To           nullable.Nullable[int]    `json:"to"`
+		Total        int                       `json:"total"`
+	} `json:"meta"`
+}
+
+// UserMembershipData defines model for UserMembershipData.
+type UserMembershipData struct {
+	// CreatedAt When the user joined the tenant.
+	CreatedAt nullable.Nullable[string] `json:"created_at,omitempty"`
+
+	// Name Human readable name of the tenant.
+	Name string `json:"name"`
+
+	// Roles Roles the user holds in the tenant, sorted by name.
+	Roles []RoleReference `json:"roles"`
+
+	// Slug Slug that names the tenant in the `tenant:{slug}` scope.
+	Slug string `json:"slug"`
+
+	// Tenant The UUID of the tenant, used in this API’s paths.
+	Tenant string `json:"tenant"`
+}
+
+// UserResponse defines model for UserResponse.
+type UserResponse struct {
+	Data UserData `json:"data"`
+}
+
+// ModelNotFoundException defines model for ModelNotFoundException.
+type ModelNotFoundException struct {
 	// Message Error overview.
 	Message string `json:"message"`
 }
@@ -1256,6 +2667,60 @@ type UpdateResource401JSONResponseBodyError string
 // UpdateResource403JSONResponseBodyError defines parameters for UpdateResource.
 type UpdateResource403JSONResponseBodyError string
 
+// ListRolesParams defines parameters for ListRoles.
+type ListRolesParams struct {
+	// Sort Available sorts are `name`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.
+	Sort *[]ListRolesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// FilterName Filter by `name`. Matches values containing the given text, case-insensitively. Separate multiple values with a comma; records matching any value qualify.
+	FilterName *[]string `form:"filter[name],omitempty" json:"filter[name],omitempty"`
+
+	// FilterKind Filter by `kind`. Matches the exact value. Separate multiple values with a comma; records matching any value qualify.
+	FilterKind *[]string `form:"filter[kind],omitempty" json:"filter[kind],omitempty"`
+
+	// FilterTenant Filter by `tenant`. Matches the exact value. Separate multiple values with a comma; records matching any value qualify.
+	FilterTenant *[]string `form:"filter[tenant],omitempty" json:"filter[tenant],omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListRolesParamsSort defines parameters for ListRoles.
+type ListRolesParamsSort string
+
+// ListRoles401JSONResponseBodyError defines parameters for ListRoles.
+type ListRoles401JSONResponseBodyError string
+
+// ListRoles403JSONResponseBodyError defines parameters for ListRoles.
+type ListRoles403JSONResponseBodyError string
+
+// CreateRole401JSONResponseBodyError defines parameters for CreateRole.
+type CreateRole401JSONResponseBodyError string
+
+// CreateRole403JSONResponseBodyError defines parameters for CreateRole.
+type CreateRole403JSONResponseBodyError string
+
+// DeleteRole401JSONResponseBodyError defines parameters for DeleteRole.
+type DeleteRole401JSONResponseBodyError string
+
+// DeleteRole403JSONResponseBodyError defines parameters for DeleteRole.
+type DeleteRole403JSONResponseBodyError string
+
+// GetRole401JSONResponseBodyError defines parameters for GetRole.
+type GetRole401JSONResponseBodyError string
+
+// GetRole403JSONResponseBodyError defines parameters for GetRole.
+type GetRole403JSONResponseBodyError string
+
+// UpdateRole401JSONResponseBodyError defines parameters for UpdateRole.
+type UpdateRole401JSONResponseBodyError string
+
+// UpdateRole403JSONResponseBodyError defines parameters for UpdateRole.
+type UpdateRole403JSONResponseBodyError string
+
 // ListSocialProvidersParams defines parameters for ListSocialProviders.
 type ListSocialProvidersParams struct {
 	// Sort Available sorts are `key`, `driver`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-key`.
@@ -1310,6 +2775,259 @@ type UpdateSocialProvider401JSONResponseBodyError string
 // UpdateSocialProvider403JSONResponseBodyError defines parameters for UpdateSocialProvider.
 type UpdateSocialProvider403JSONResponseBodyError string
 
+// ListTenantsParams defines parameters for ListTenants.
+type ListTenantsParams struct {
+	// Sort Available sorts are `name`, `slug`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.
+	Sort *[]ListTenantsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// FilterName Filter by `name`. Matches values containing the given text, case-insensitively. Separate multiple values with a comma; records matching any value qualify.
+	FilterName *[]string `form:"filter[name],omitempty" json:"filter[name],omitempty"`
+
+	// FilterSlug Filter by `slug`. Matches the exact value. Separate multiple values with a comma; records matching any value qualify.
+	FilterSlug *[]string `form:"filter[slug],omitempty" json:"filter[slug],omitempty"`
+
+	// FilterPersonal Filter by `personal`. Matches the exact value. Separate multiple values with a comma; records matching any value qualify.
+	FilterPersonal *[]string `form:"filter[personal],omitempty" json:"filter[personal],omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListTenantsParamsSort defines parameters for ListTenants.
+type ListTenantsParamsSort string
+
+// ListTenants401JSONResponseBodyError defines parameters for ListTenants.
+type ListTenants401JSONResponseBodyError string
+
+// ListTenants403JSONResponseBodyError defines parameters for ListTenants.
+type ListTenants403JSONResponseBodyError string
+
+// CreateTenant401JSONResponseBodyError defines parameters for CreateTenant.
+type CreateTenant401JSONResponseBodyError string
+
+// CreateTenant403JSONResponseBodyError defines parameters for CreateTenant.
+type CreateTenant403JSONResponseBodyError string
+
+// DeleteTenant401JSONResponseBodyError defines parameters for DeleteTenant.
+type DeleteTenant401JSONResponseBodyError string
+
+// DeleteTenant403JSONResponseBodyError defines parameters for DeleteTenant.
+type DeleteTenant403JSONResponseBodyError string
+
+// GetTenant401JSONResponseBodyError defines parameters for GetTenant.
+type GetTenant401JSONResponseBodyError string
+
+// GetTenant403JSONResponseBodyError defines parameters for GetTenant.
+type GetTenant403JSONResponseBodyError string
+
+// UpdateTenant401JSONResponseBodyError defines parameters for UpdateTenant.
+type UpdateTenant401JSONResponseBodyError string
+
+// UpdateTenant403JSONResponseBodyError defines parameters for UpdateTenant.
+type UpdateTenant403JSONResponseBodyError string
+
+// ListTenantMembersParams defines parameters for ListTenantMembers.
+type ListTenantMembersParams struct {
+	// Sort Available sorts are `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-created_at`.
+	Sort *[]ListTenantMembersParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListTenantMembersParamsSort defines parameters for ListTenantMembers.
+type ListTenantMembersParamsSort string
+
+// ListTenantMembers401JSONResponseBodyError defines parameters for ListTenantMembers.
+type ListTenantMembers401JSONResponseBodyError string
+
+// ListTenantMembers403JSONResponseBodyError defines parameters for ListTenantMembers.
+type ListTenantMembers403JSONResponseBodyError string
+
+// DeleteTenantMember401JSONResponseBodyError defines parameters for DeleteTenantMember.
+type DeleteTenantMember401JSONResponseBodyError string
+
+// DeleteTenantMember403JSONResponseBodyError defines parameters for DeleteTenantMember.
+type DeleteTenantMember403JSONResponseBodyError string
+
+// GetTenantMember401JSONResponseBodyError defines parameters for GetTenantMember.
+type GetTenantMember401JSONResponseBodyError string
+
+// GetTenantMember403JSONResponseBodyError defines parameters for GetTenantMember.
+type GetTenantMember403JSONResponseBodyError string
+
+// PutTenantMember401JSONResponseBodyError defines parameters for PutTenantMember.
+type PutTenantMember401JSONResponseBodyError string
+
+// PutTenantMember403JSONResponseBodyError defines parameters for PutTenantMember.
+type PutTenantMember403JSONResponseBodyError string
+
+// ListUsersParams defines parameters for ListUsers.
+type ListUsersParams struct {
+	// Sort Available sorts are `name`, `email`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.
+	Sort *[]ListUsersParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// FilterName Filter by `name`. Matches values containing the given text, case-insensitively. Separate multiple values with a comma; records matching any value qualify.
+	FilterName *[]string `form:"filter[name],omitempty" json:"filter[name],omitempty"`
+
+	// FilterEmail Filter by `email`. Matches values containing the given text, case-insensitively. Separate multiple values with a comma; records matching any value qualify.
+	FilterEmail *[]string `form:"filter[email],omitempty" json:"filter[email],omitempty"`
+
+	// FilterBlocked Filter by `blocked`.
+	FilterBlocked *string `form:"filter[blocked],omitempty" json:"filter[blocked],omitempty"`
+
+	// FilterVerified Filter by `verified`.
+	FilterVerified *string `form:"filter[verified],omitempty" json:"filter[verified],omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListUsersParamsSort defines parameters for ListUsers.
+type ListUsersParamsSort string
+
+// ListUsers401JSONResponseBodyError defines parameters for ListUsers.
+type ListUsers401JSONResponseBodyError string
+
+// ListUsers403JSONResponseBodyError defines parameters for ListUsers.
+type ListUsers403JSONResponseBodyError string
+
+// CreateUser401JSONResponseBodyError defines parameters for CreateUser.
+type CreateUser401JSONResponseBodyError string
+
+// CreateUser403JSONResponseBodyError defines parameters for CreateUser.
+type CreateUser403JSONResponseBodyError string
+
+// DeleteUser401JSONResponseBodyError defines parameters for DeleteUser.
+type DeleteUser401JSONResponseBodyError string
+
+// DeleteUser403JSONResponseBodyError defines parameters for DeleteUser.
+type DeleteUser403JSONResponseBodyError string
+
+// GetUser401JSONResponseBodyError defines parameters for GetUser.
+type GetUser401JSONResponseBodyError string
+
+// GetUser403JSONResponseBodyError defines parameters for GetUser.
+type GetUser403JSONResponseBodyError string
+
+// UpdateUser401JSONResponseBodyError defines parameters for UpdateUser.
+type UpdateUser401JSONResponseBodyError string
+
+// UpdateUser403JSONResponseBodyError defines parameters for UpdateUser.
+type UpdateUser403JSONResponseBodyError string
+
+// UnblockUser401JSONResponseBodyError defines parameters for UnblockUser.
+type UnblockUser401JSONResponseBodyError string
+
+// UnblockUser403JSONResponseBodyError defines parameters for UnblockUser.
+type UnblockUser403JSONResponseBodyError string
+
+// BlockUser401JSONResponseBodyError defines parameters for BlockUser.
+type BlockUser401JSONResponseBodyError string
+
+// BlockUser403JSONResponseBodyError defines parameters for BlockUser.
+type BlockUser403JSONResponseBodyError string
+
+// ResetUserMfa401JSONResponseBodyError defines parameters for ResetUserMfa.
+type ResetUserMfa401JSONResponseBodyError string
+
+// ResetUserMfa403JSONResponseBodyError defines parameters for ResetUserMfa.
+type ResetUserMfa403JSONResponseBodyError string
+
+// SendUserPasswordReset401JSONResponseBodyError defines parameters for SendUserPasswordReset.
+type SendUserPasswordReset401JSONResponseBodyError string
+
+// SendUserPasswordReset403JSONResponseBodyError defines parameters for SendUserPasswordReset.
+type SendUserPasswordReset403JSONResponseBodyError string
+
+// SendUserPasswordReset429JSONResponseBody0 defines parameters for SendUserPasswordReset.
+type SendUserPasswordReset429JSONResponseBody0 struct {
+	// Message Error overview.
+	//
+	// Examples: A reset link was sent recently.
+	Message string `json:"message"`
+}
+
+// SendUserPasswordReset429JSONResponseBody1 defines parameters for SendUserPasswordReset.
+type SendUserPasswordReset429JSONResponseBody1 struct {
+	// Message Error overview.
+	Message string `json:"message"`
+}
+
+// SendUserPasswordReset429JSONResponseBody defines parameters for SendUserPasswordReset.
+type SendUserPasswordReset429JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListUserRolesParams defines parameters for ListUserRoles.
+type ListUserRolesParams struct {
+	// Sort Available sorts are `name`, `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-name`.
+	Sort *[]ListUserRolesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListUserRolesParamsSort defines parameters for ListUserRoles.
+type ListUserRolesParamsSort string
+
+// ListUserRoles401JSONResponseBodyError defines parameters for ListUserRoles.
+type ListUserRoles401JSONResponseBodyError string
+
+// ListUserRoles403JSONResponseBodyError defines parameters for ListUserRoles.
+type ListUserRoles403JSONResponseBodyError string
+
+// SyncUserRoles401JSONResponseBodyError defines parameters for SyncUserRoles.
+type SyncUserRoles401JSONResponseBodyError string
+
+// SyncUserRoles403JSONResponseBodyError defines parameters for SyncUserRoles.
+type SyncUserRoles403JSONResponseBodyError string
+
+// RevokeUserSessions401JSONResponseBodyError defines parameters for RevokeUserSessions.
+type RevokeUserSessions401JSONResponseBodyError string
+
+// RevokeUserSessions403JSONResponseBodyError defines parameters for RevokeUserSessions.
+type RevokeUserSessions403JSONResponseBodyError string
+
+// ListUserTenantsParams defines parameters for ListUserTenants.
+type ListUserTenantsParams struct {
+	// Sort Available sorts are `created_at`. You can sort by multiple options by separating them with a comma. To sort in descending order, use `-` sign in front of the sort, for example: `-created_at`.
+	Sort *[]ListUserTenantsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Page The page number to retrieve.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of items to retrieve per page.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListUserTenantsParamsSort defines parameters for ListUserTenants.
+type ListUserTenantsParamsSort string
+
+// ListUserTenants401JSONResponseBodyError defines parameters for ListUserTenants.
+type ListUserTenants401JSONResponseBodyError string
+
+// ListUserTenants403JSONResponseBodyError defines parameters for ListUserTenants.
+type ListUserTenants403JSONResponseBodyError string
+
+// SendUserVerification401JSONResponseBodyError defines parameters for SendUserVerification.
+type SendUserVerification401JSONResponseBodyError string
+
+// SendUserVerification403JSONResponseBodyError defines parameters for SendUserVerification.
+type SendUserVerification403JSONResponseBodyError string
+
 // CreateClientJSONRequestBody defines body for CreateClient for application/json ContentType.
 type CreateClientJSONRequestBody = CreateClientData
 
@@ -1322,11 +3040,97 @@ type CreateResourceJSONRequestBody = CreateResourceData
 // UpdateResourceJSONRequestBody defines body for UpdateResource for application/json ContentType.
 type UpdateResourceJSONRequestBody = UpdateResourceData
 
+// CreateRoleJSONRequestBody defines body for CreateRole for application/json ContentType.
+type CreateRoleJSONRequestBody = CreateRoleData
+
+// UpdateRoleJSONRequestBody defines body for UpdateRole for application/json ContentType.
+type UpdateRoleJSONRequestBody = UpdateRoleData
+
 // CreateSocialProviderJSONRequestBody defines body for CreateSocialProvider for application/json ContentType.
 type CreateSocialProviderJSONRequestBody = CreateSocialProviderData
 
 // UpdateSocialProviderJSONRequestBody defines body for UpdateSocialProvider for application/json ContentType.
 type UpdateSocialProviderJSONRequestBody = UpdateSocialProviderData
+
+// CreateTenantJSONRequestBody defines body for CreateTenant for application/json ContentType.
+type CreateTenantJSONRequestBody = CreateTenantData
+
+// UpdateTenantJSONRequestBody defines body for UpdateTenant for application/json ContentType.
+type UpdateTenantJSONRequestBody = UpdateTenantData
+
+// PutTenantMemberJSONRequestBody defines body for PutTenantMember for application/json ContentType.
+type PutTenantMemberJSONRequestBody = UpdateMembershipData
+
+// CreateUserJSONRequestBody defines body for CreateUser for application/json ContentType.
+type CreateUserJSONRequestBody = CreateUserData
+
+// UpdateUserJSONRequestBody defines body for UpdateUser for application/json ContentType.
+type UpdateUserJSONRequestBody = UpdateUserData
+
+// SyncUserRolesJSONRequestBody defines body for SyncUserRoles for application/json ContentType.
+type SyncUserRolesJSONRequestBody = SyncUserRolesData
+
+// AsSendUserPasswordReset429JSONResponseBody0 returns the union data inside the SendUserPasswordReset429JSONResponseBody as a SendUserPasswordReset429JSONResponseBody0
+func (t SendUserPasswordReset429JSONResponseBody) AsSendUserPasswordReset429JSONResponseBody0() (SendUserPasswordReset429JSONResponseBody0, error) {
+	var body SendUserPasswordReset429JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSendUserPasswordReset429JSONResponseBody0 overwrites any union data inside the SendUserPasswordReset429JSONResponseBody as the provided SendUserPasswordReset429JSONResponseBody0
+func (t *SendUserPasswordReset429JSONResponseBody) FromSendUserPasswordReset429JSONResponseBody0(v SendUserPasswordReset429JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSendUserPasswordReset429JSONResponseBody0 performs a merge with any union data inside the SendUserPasswordReset429JSONResponseBody, using the provided SendUserPasswordReset429JSONResponseBody0
+func (t *SendUserPasswordReset429JSONResponseBody) MergeSendUserPasswordReset429JSONResponseBody0(v SendUserPasswordReset429JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSendUserPasswordReset429JSONResponseBody1 returns the union data inside the SendUserPasswordReset429JSONResponseBody as a SendUserPasswordReset429JSONResponseBody1
+func (t SendUserPasswordReset429JSONResponseBody) AsSendUserPasswordReset429JSONResponseBody1() (SendUserPasswordReset429JSONResponseBody1, error) {
+	var body SendUserPasswordReset429JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSendUserPasswordReset429JSONResponseBody1 overwrites any union data inside the SendUserPasswordReset429JSONResponseBody as the provided SendUserPasswordReset429JSONResponseBody1
+func (t *SendUserPasswordReset429JSONResponseBody) FromSendUserPasswordReset429JSONResponseBody1(v SendUserPasswordReset429JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSendUserPasswordReset429JSONResponseBody1 performs a merge with any union data inside the SendUserPasswordReset429JSONResponseBody, using the provided SendUserPasswordReset429JSONResponseBody1
+func (t *SendUserPasswordReset429JSONResponseBody) MergeSendUserPasswordReset429JSONResponseBody1(v SendUserPasswordReset429JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t SendUserPasswordReset429JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *SendUserPasswordReset429JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
 
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -1517,6 +3321,57 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/realms/{realm}/resources/{resource} (the `UpdateResource` operationId).
 	UpdateResource(ctx context.Context, realm string, resource string, body UpdateResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*ResourceResponse, error)
 
+	// ListRoles List the roles of a realm
+	//
+	// Includes the realm's tenant presets and the roles its tenants own.
+	//
+	// Corresponds with GET /v1/realms/{realm}/roles (the `ListRoles` operationId).
+	ListRoles(ctx context.Context, realm string, params *ListRolesParams, reqEditors ...RequestEditorFn) (*RoleCollection, error)
+
+	// CreateRoleWithBody Create a role
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/realms/{realm}/roles (the `CreateRole` operationId).
+	CreateRoleWithBody(ctx context.Context, realm string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RoleResponse, error)
+
+	// CreateRole Create a role
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/realms/{realm}/roles (the `CreateRole` operationId).
+	CreateRole(ctx context.Context, realm string, body CreateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*RoleResponse, error)
+
+	// DeleteRole Delete a role
+	//
+	// Users and tenant members holding it lose it. The built-in management roles cannot be deleted.
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/roles/{role} (the `DeleteRole` operationId).
+	DeleteRole(ctx context.Context, realm string, role string, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// GetRole Show a role
+	//
+	// Corresponds with GET /v1/realms/{realm}/roles/{role} (the `GetRole` operationId).
+	GetRole(ctx context.Context, realm string, role string, reqEditors ...RequestEditorFn) (*RoleResponse, error)
+
+	// UpdateRoleWithBody Update a role
+	//
+	// Fields left out retain their values. A role's kind and tenant never change. The built-in management roles are protected.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/realms/{realm}/roles/{role} (the `UpdateRole` operationId).
+	UpdateRoleWithBody(ctx context.Context, realm string, role string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RoleResponse, error)
+
+	// UpdateRole Update a role
+	//
+	// Fields left out retain their values. A role's kind and tenant never change. The built-in management roles are protected.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/realms/{realm}/roles/{role} (the `UpdateRole` operationId).
+	UpdateRole(ctx context.Context, realm string, role string, body UpdateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*RoleResponse, error)
+
 	// ListSocialProviders performs a GET /v1/realms/{realm}/social-providers (the `ListSocialProviders` operationId) request.
 	ListSocialProviders(ctx context.Context, realm string, params *ListSocialProvidersParams, reqEditors ...RequestEditorFn) (*SocialProviderCollection, error)
 
@@ -1541,6 +3396,215 @@ type ClientInterface interface {
 	// UpdateSocialProvider performs a PATCH /v1/realms/{realm}/social-providers/{social_provider} (the `UpdateSocialProvider` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateSocialProvider(ctx context.Context, realm string, socialProvider string, body UpdateSocialProviderJSONRequestBody, reqEditors ...RequestEditorFn) (*SocialProviderResponse, error)
+
+	// ListTenants List the tenants of a realm
+	//
+	// Corresponds with GET /v1/realms/{realm}/tenants (the `ListTenants` operationId).
+	ListTenants(ctx context.Context, realm string, params *ListTenantsParams, reqEditors ...RequestEditorFn) (*TenantCollection, error)
+
+	// CreateTenantWithBody Create a tenant
+	//
+	// Only a realm with tenancy has tenants. An owner becomes the first member and holds the realm's owner presets.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/realms/{realm}/tenants (the `CreateTenant` operationId).
+	CreateTenantWithBody(ctx context.Context, realm string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TenantResponse, error)
+
+	// CreateTenant Create a tenant
+	//
+	// Only a realm with tenancy has tenants. An owner becomes the first member and holds the realm's owner presets.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/realms/{realm}/tenants (the `CreateTenant` operationId).
+	CreateTenant(ctx context.Context, realm string, body CreateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*TenantResponse, error)
+
+	// DeleteTenant Delete a tenant
+	//
+	// Its memberships and the roles it owns are deleted with it.
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/tenants/{tenant} (the `DeleteTenant` operationId).
+	DeleteTenant(ctx context.Context, realm string, tenant string, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// GetTenant Show a tenant
+	//
+	// Corresponds with GET /v1/realms/{realm}/tenants/{tenant} (the `GetTenant` operationId).
+	GetTenant(ctx context.Context, realm string, tenant string, reqEditors ...RequestEditorFn) (*TenantResponse, error)
+
+	// UpdateTenantWithBody Update a tenant
+	//
+	// Fields left out retain their values.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/realms/{realm}/tenants/{tenant} (the `UpdateTenant` operationId).
+	UpdateTenantWithBody(ctx context.Context, realm string, tenant string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TenantResponse, error)
+
+	// UpdateTenant Update a tenant
+	//
+	// Fields left out retain their values.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/realms/{realm}/tenants/{tenant} (the `UpdateTenant` operationId).
+	UpdateTenant(ctx context.Context, realm string, tenant string, body UpdateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*TenantResponse, error)
+
+	// ListTenantMembers List the members of a tenant
+	//
+	// Corresponds with GET /v1/realms/{realm}/tenants/{tenant}/members (the `ListTenantMembers` operationId).
+	ListTenantMembers(ctx context.Context, realm string, tenant string, params *ListTenantMembersParams, reqEditors ...RequestEditorFn) (*TenantMemberCollection, error)
+
+	// DeleteTenantMember Remove a member from a tenant
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `DeleteTenantMember` operationId).
+	DeleteTenantMember(ctx context.Context, realm string, tenant string, user string, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// GetTenantMember Show a member of a tenant
+	//
+	// Corresponds with GET /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `GetTenantMember` operationId).
+	GetTenantMember(ctx context.Context, realm string, tenant string, user string, reqEditors ...RequestEditorFn) (*TenantMemberResponse, error)
+
+	// PutTenantMemberWithBody Add a member or replace their roles
+	//
+	// The user must belong to the realm. The roles replace the ones the member holds in the tenant.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `PutTenantMember` operationId).
+	PutTenantMemberWithBody(ctx context.Context, realm string, tenant string, user string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TenantMemberResponse, error)
+
+	// PutTenantMember Add a member or replace their roles
+	//
+	// The user must belong to the realm. The roles replace the ones the member holds in the tenant.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `PutTenantMember` operationId).
+	PutTenantMember(ctx context.Context, realm string, tenant string, user string, body PutTenantMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*TenantMemberResponse, error)
+
+	// ListUsers List the users of a realm
+	//
+	// Corresponds with GET /v1/realms/{realm}/users (the `ListUsers` operationId).
+	ListUsers(ctx context.Context, realm string, params *ListUsersParams, reqEditors ...RequestEditorFn) (*UserCollection, error)
+
+	// CreateUserWithBody Create a user
+	//
+	// Without a password the user receives an invitation email with a link to choose one.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/realms/{realm}/users (the `CreateUser` operationId).
+	CreateUserWithBody(ctx context.Context, realm string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// CreateUser Create a user
+	//
+	// Without a password the user receives an invitation email with a link to choose one.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/realms/{realm}/users (the `CreateUser` operationId).
+	CreateUser(ctx context.Context, realm string, body CreateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// DeleteUser Delete a user
+	//
+	// Their sessions end and their tokens are revoked. A person cannot delete themself.
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/users/{user} (the `DeleteUser` operationId).
+	DeleteUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// GetUser Show a user
+	//
+	// Corresponds with GET /v1/realms/{realm}/users/{user} (the `GetUser` operationId).
+	GetUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// UpdateUserWithBody Update a user
+	//
+	// Fields left out retain their values.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/realms/{realm}/users/{user} (the `UpdateUser` operationId).
+	UpdateUserWithBody(ctx context.Context, realm string, user string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// UpdateUser Update a user
+	//
+	// Fields left out retain their values.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/realms/{realm}/users/{user} (the `UpdateUser` operationId).
+	UpdateUser(ctx context.Context, realm string, user string, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// UnblockUser Unblock a user
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/users/{user}/block (the `UnblockUser` operationId).
+	UnblockUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// BlockUser Block a user
+	//
+	// A blocked user cannot sign in, and their sessions end. A person cannot block themself.
+	//
+	// Corresponds with PUT /v1/realms/{realm}/users/{user}/block (the `BlockUser` operationId).
+	BlockUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// ResetUserMfa Reset multi-factor authentication
+	//
+	// Removes the user's authenticator apps, passkeys and recovery codes.
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/users/{user}/mfa (the `ResetUserMfa` operationId).
+	ResetUserMfa(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error)
+
+	// SendUserPasswordReset Send a password reset email
+	//
+	// Answers 429 while the realm still throttles reset links for the address.
+	//
+	// Corresponds with POST /v1/realms/{realm}/users/{user}/password-reset (the `SendUserPasswordReset` operationId).
+	SendUserPasswordReset(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*SendUserPasswordResetResult, error)
+
+	// ListUserRoles List the realm-wide roles of a user
+	//
+	// Roles a user holds in a tenant are listed with the tenant's members.
+	//
+	// Corresponds with GET /v1/realms/{realm}/users/{user}/roles (the `ListUserRoles` operationId).
+	ListUserRoles(ctx context.Context, realm string, user string, params *ListUserRolesParams, reqEditors ...RequestEditorFn) (*RoleCollection, error)
+
+	// SyncUserRolesWithBody Replace the realm-wide roles of a user
+	//
+	// Only realm-wide roles of the user's realm can be assigned. A person cannot change their own roles.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/realms/{realm}/users/{user}/roles (the `SyncUserRoles` operationId).
+	SyncUserRolesWithBody(ctx context.Context, realm string, user string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// SyncUserRoles Replace the realm-wide roles of a user
+	//
+	// Only realm-wide roles of the user's realm can be assigned. A person cannot change their own roles.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/realms/{realm}/users/{user}/roles (the `SyncUserRoles` operationId).
+	SyncUserRoles(ctx context.Context, realm string, user string, body SyncUserRolesJSONRequestBody, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// RevokeUserSessions End all sessions of a user
+	//
+	// Signs the user out everywhere and revokes the tokens issued to those sessions.
+	//
+	// Corresponds with DELETE /v1/realms/{realm}/users/{user}/sessions (the `RevokeUserSessions` operationId).
+	RevokeUserSessions(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*Response, error)
+
+	// ListUserTenants List the tenants a user belongs to
+	//
+	// Corresponds with GET /v1/realms/{realm}/users/{user}/tenants (the `ListUserTenants` operationId).
+	ListUserTenants(ctx context.Context, realm string, user string, params *ListUserTenantsParams, reqEditors ...RequestEditorFn) (*UserMembershipCollection, error)
+
+	// SendUserVerification Resend the verification email
+	//
+	// Answers 409 when the address is already verified.
+	//
+	// Corresponds with POST /v1/realms/{realm}/users/{user}/verification (the `SendUserVerification` operationId).
+	SendUserVerification(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*SendUserVerificationResult, error)
 }
 
 // ListClients List the clients of a realm
@@ -1818,6 +3882,127 @@ func (c *Client) UpdateResource(ctx context.Context, realm string, resource stri
 	return transport.Execute[ResourceResponse](c.Client, req, true, 200)
 }
 
+// ListRoles List the roles of a realm
+//
+// Includes the realm's tenant presets and the roles its tenants own.
+//
+// Corresponds with GET /v1/realms/{realm}/roles (the `ListRoles` operationId).
+func (c *Client) ListRoles(ctx context.Context, realm string, params *ListRolesParams, reqEditors ...RequestEditorFn) (*RoleCollection, error) {
+	req, err := NewListRolesRequest(c.Server, realm, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleCollection](c.Client, req, true, 200)
+}
+
+// CreateRoleWithBody Create a role
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/realms/{realm}/roles (the `CreateRole` operationId).
+func (c *Client) CreateRoleWithBody(ctx context.Context, realm string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RoleResponse, error) {
+	req, err := NewCreateRoleRequestWithBody(c.Server, realm, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleResponse](c.Client, req, true, 201)
+}
+
+// CreateRole Create a role
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/realms/{realm}/roles (the `CreateRole` operationId).
+func (c *Client) CreateRole(ctx context.Context, realm string, body CreateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*RoleResponse, error) {
+	req, err := NewCreateRoleRequest(c.Server, realm, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleResponse](c.Client, req, true, 201)
+}
+
+// DeleteRole Delete a role
+//
+// Users and tenant members holding it lose it. The built-in management roles cannot be deleted.
+//
+// Corresponds with DELETE /v1/realms/{realm}/roles/{role} (the `DeleteRole` operationId).
+func (c *Client) DeleteRole(ctx context.Context, realm string, role string, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewDeleteRoleRequest(c.Server, realm, role)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// GetRole Show a role
+//
+// Corresponds with GET /v1/realms/{realm}/roles/{role} (the `GetRole` operationId).
+func (c *Client) GetRole(ctx context.Context, realm string, role string, reqEditors ...RequestEditorFn) (*RoleResponse, error) {
+	req, err := NewGetRoleRequest(c.Server, realm, role)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleResponse](c.Client, req, true, 200)
+}
+
+// UpdateRoleWithBody Update a role
+//
+// Fields left out retain their values. A role's kind and tenant never change. The built-in management roles are protected.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/realms/{realm}/roles/{role} (the `UpdateRole` operationId).
+func (c *Client) UpdateRoleWithBody(ctx context.Context, realm string, role string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RoleResponse, error) {
+	req, err := NewUpdateRoleRequestWithBody(c.Server, realm, role, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleResponse](c.Client, req, true, 200)
+}
+
+// UpdateRole Update a role
+//
+// Fields left out retain their values. A role's kind and tenant never change. The built-in management roles are protected.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/realms/{realm}/roles/{role} (the `UpdateRole` operationId).
+func (c *Client) UpdateRole(ctx context.Context, realm string, role string, body UpdateRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*RoleResponse, error) {
+	req, err := NewUpdateRoleRequest(c.Server, realm, role, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleResponse](c.Client, req, true, 200)
+}
+
 // ListSocialProviders performs a GET /v1/realms/{realm}/social-providers (the `ListSocialProviders` operationId) request.
 func (c *Client) ListSocialProviders(ctx context.Context, realm string, params *ListSocialProvidersParams, reqEditors ...RequestEditorFn) (*SocialProviderCollection, error) {
 	req, err := NewListSocialProvidersRequest(c.Server, realm, params)
@@ -1911,6 +4096,505 @@ func (c *Client) UpdateSocialProvider(ctx context.Context, realm string, socialP
 		return nil, err
 	}
 	return transport.Execute[SocialProviderResponse](c.Client, req, true, 200)
+}
+
+// ListTenants List the tenants of a realm
+//
+// Corresponds with GET /v1/realms/{realm}/tenants (the `ListTenants` operationId).
+func (c *Client) ListTenants(ctx context.Context, realm string, params *ListTenantsParams, reqEditors ...RequestEditorFn) (*TenantCollection, error) {
+	req, err := NewListTenantsRequest(c.Server, realm, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantCollection](c.Client, req, true, 200)
+}
+
+// CreateTenantWithBody Create a tenant
+//
+// Only a realm with tenancy has tenants. An owner becomes the first member and holds the realm's owner presets.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/realms/{realm}/tenants (the `CreateTenant` operationId).
+func (c *Client) CreateTenantWithBody(ctx context.Context, realm string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TenantResponse, error) {
+	req, err := NewCreateTenantRequestWithBody(c.Server, realm, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantResponse](c.Client, req, true, 201)
+}
+
+// CreateTenant Create a tenant
+//
+// Only a realm with tenancy has tenants. An owner becomes the first member and holds the realm's owner presets.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/realms/{realm}/tenants (the `CreateTenant` operationId).
+func (c *Client) CreateTenant(ctx context.Context, realm string, body CreateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*TenantResponse, error) {
+	req, err := NewCreateTenantRequest(c.Server, realm, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantResponse](c.Client, req, true, 201)
+}
+
+// DeleteTenant Delete a tenant
+//
+// Its memberships and the roles it owns are deleted with it.
+//
+// Corresponds with DELETE /v1/realms/{realm}/tenants/{tenant} (the `DeleteTenant` operationId).
+func (c *Client) DeleteTenant(ctx context.Context, realm string, tenant string, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewDeleteTenantRequest(c.Server, realm, tenant)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// GetTenant Show a tenant
+//
+// Corresponds with GET /v1/realms/{realm}/tenants/{tenant} (the `GetTenant` operationId).
+func (c *Client) GetTenant(ctx context.Context, realm string, tenant string, reqEditors ...RequestEditorFn) (*TenantResponse, error) {
+	req, err := NewGetTenantRequest(c.Server, realm, tenant)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantResponse](c.Client, req, true, 200)
+}
+
+// UpdateTenantWithBody Update a tenant
+//
+// Fields left out retain their values.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/realms/{realm}/tenants/{tenant} (the `UpdateTenant` operationId).
+func (c *Client) UpdateTenantWithBody(ctx context.Context, realm string, tenant string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TenantResponse, error) {
+	req, err := NewUpdateTenantRequestWithBody(c.Server, realm, tenant, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantResponse](c.Client, req, true, 200)
+}
+
+// UpdateTenant Update a tenant
+//
+// Fields left out retain their values.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/realms/{realm}/tenants/{tenant} (the `UpdateTenant` operationId).
+func (c *Client) UpdateTenant(ctx context.Context, realm string, tenant string, body UpdateTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*TenantResponse, error) {
+	req, err := NewUpdateTenantRequest(c.Server, realm, tenant, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantResponse](c.Client, req, true, 200)
+}
+
+// ListTenantMembers List the members of a tenant
+//
+// Corresponds with GET /v1/realms/{realm}/tenants/{tenant}/members (the `ListTenantMembers` operationId).
+func (c *Client) ListTenantMembers(ctx context.Context, realm string, tenant string, params *ListTenantMembersParams, reqEditors ...RequestEditorFn) (*TenantMemberCollection, error) {
+	req, err := NewListTenantMembersRequest(c.Server, realm, tenant, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantMemberCollection](c.Client, req, true, 200)
+}
+
+// DeleteTenantMember Remove a member from a tenant
+//
+// Corresponds with DELETE /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `DeleteTenantMember` operationId).
+func (c *Client) DeleteTenantMember(ctx context.Context, realm string, tenant string, user string, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewDeleteTenantMemberRequest(c.Server, realm, tenant, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// GetTenantMember Show a member of a tenant
+//
+// Corresponds with GET /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `GetTenantMember` operationId).
+func (c *Client) GetTenantMember(ctx context.Context, realm string, tenant string, user string, reqEditors ...RequestEditorFn) (*TenantMemberResponse, error) {
+	req, err := NewGetTenantMemberRequest(c.Server, realm, tenant, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantMemberResponse](c.Client, req, true, 200)
+}
+
+// PutTenantMemberWithBody Add a member or replace their roles
+//
+// The user must belong to the realm. The roles replace the ones the member holds in the tenant.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `PutTenantMember` operationId).
+func (c *Client) PutTenantMemberWithBody(ctx context.Context, realm string, tenant string, user string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TenantMemberResponse, error) {
+	req, err := NewPutTenantMemberRequestWithBody(c.Server, realm, tenant, user, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantMemberResponse](c.Client, req, true, 200)
+}
+
+// PutTenantMember Add a member or replace their roles
+//
+// The user must belong to the realm. The roles replace the ones the member holds in the tenant.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/realms/{realm}/tenants/{tenant}/members/{user} (the `PutTenantMember` operationId).
+func (c *Client) PutTenantMember(ctx context.Context, realm string, tenant string, user string, body PutTenantMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*TenantMemberResponse, error) {
+	req, err := NewPutTenantMemberRequest(c.Server, realm, tenant, user, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[TenantMemberResponse](c.Client, req, true, 200)
+}
+
+// ListUsers List the users of a realm
+//
+// Corresponds with GET /v1/realms/{realm}/users (the `ListUsers` operationId).
+func (c *Client) ListUsers(ctx context.Context, realm string, params *ListUsersParams, reqEditors ...RequestEditorFn) (*UserCollection, error) {
+	req, err := NewListUsersRequest(c.Server, realm, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserCollection](c.Client, req, true, 200)
+}
+
+// CreateUserWithBody Create a user
+//
+// Without a password the user receives an invitation email with a link to choose one.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/realms/{realm}/users (the `CreateUser` operationId).
+func (c *Client) CreateUserWithBody(ctx context.Context, realm string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewCreateUserRequestWithBody(c.Server, realm, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 201)
+}
+
+// CreateUser Create a user
+//
+// Without a password the user receives an invitation email with a link to choose one.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/realms/{realm}/users (the `CreateUser` operationId).
+func (c *Client) CreateUser(ctx context.Context, realm string, body CreateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewCreateUserRequest(c.Server, realm, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 201)
+}
+
+// DeleteUser Delete a user
+//
+// Their sessions end and their tokens are revoked. A person cannot delete themself.
+//
+// Corresponds with DELETE /v1/realms/{realm}/users/{user} (the `DeleteUser` operationId).
+func (c *Client) DeleteUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewDeleteUserRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// GetUser Show a user
+//
+// Corresponds with GET /v1/realms/{realm}/users/{user} (the `GetUser` operationId).
+func (c *Client) GetUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewGetUserRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 200)
+}
+
+// UpdateUserWithBody Update a user
+//
+// Fields left out retain their values.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/realms/{realm}/users/{user} (the `UpdateUser` operationId).
+func (c *Client) UpdateUserWithBody(ctx context.Context, realm string, user string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewUpdateUserRequestWithBody(c.Server, realm, user, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 200)
+}
+
+// UpdateUser Update a user
+//
+// Fields left out retain their values.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/realms/{realm}/users/{user} (the `UpdateUser` operationId).
+func (c *Client) UpdateUser(ctx context.Context, realm string, user string, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewUpdateUserRequest(c.Server, realm, user, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 200)
+}
+
+// UnblockUser Unblock a user
+//
+// Corresponds with DELETE /v1/realms/{realm}/users/{user}/block (the `UnblockUser` operationId).
+func (c *Client) UnblockUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewUnblockUserRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 200)
+}
+
+// BlockUser Block a user
+//
+// A blocked user cannot sign in, and their sessions end. A person cannot block themself.
+//
+// Corresponds with PUT /v1/realms/{realm}/users/{user}/block (the `BlockUser` operationId).
+func (c *Client) BlockUser(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewBlockUserRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 200)
+}
+
+// ResetUserMfa Reset multi-factor authentication
+//
+// Removes the user's authenticator apps, passkeys and recovery codes.
+//
+// Corresponds with DELETE /v1/realms/{realm}/users/{user}/mfa (the `ResetUserMfa` operationId).
+func (c *Client) ResetUserMfa(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*UserResponse, error) {
+	req, err := NewResetUserMfaRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserResponse](c.Client, req, true, 200)
+}
+
+// SendUserPasswordReset Send a password reset email
+//
+// Answers 429 while the realm still throttles reset links for the address.
+//
+// Corresponds with POST /v1/realms/{realm}/users/{user}/password-reset (the `SendUserPasswordReset` operationId).
+func (c *Client) SendUserPasswordReset(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*SendUserPasswordResetResult, error) {
+	req, err := NewSendUserPasswordResetRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[SendUserPasswordResetResult](c.Client, req, true, 202)
+}
+
+// ListUserRoles List the realm-wide roles of a user
+//
+// Roles a user holds in a tenant are listed with the tenant's members.
+//
+// Corresponds with GET /v1/realms/{realm}/users/{user}/roles (the `ListUserRoles` operationId).
+func (c *Client) ListUserRoles(ctx context.Context, realm string, user string, params *ListUserRolesParams, reqEditors ...RequestEditorFn) (*RoleCollection, error) {
+	req, err := NewListUserRolesRequest(c.Server, realm, user, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[RoleCollection](c.Client, req, true, 200)
+}
+
+// SyncUserRolesWithBody Replace the realm-wide roles of a user
+//
+// Only realm-wide roles of the user's realm can be assigned. A person cannot change their own roles.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/realms/{realm}/users/{user}/roles (the `SyncUserRoles` operationId).
+func (c *Client) SyncUserRolesWithBody(ctx context.Context, realm string, user string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewSyncUserRolesRequestWithBody(c.Server, realm, user, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// SyncUserRoles Replace the realm-wide roles of a user
+//
+// Only realm-wide roles of the user's realm can be assigned. A person cannot change their own roles.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/realms/{realm}/users/{user}/roles (the `SyncUserRoles` operationId).
+func (c *Client) SyncUserRoles(ctx context.Context, realm string, user string, body SyncUserRolesJSONRequestBody, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewSyncUserRolesRequest(c.Server, realm, user, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// RevokeUserSessions End all sessions of a user
+//
+// Signs the user out everywhere and revokes the tokens issued to those sessions.
+//
+// Corresponds with DELETE /v1/realms/{realm}/users/{user}/sessions (the `RevokeUserSessions` operationId).
+func (c *Client) RevokeUserSessions(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*Response, error) {
+	req, err := NewRevokeUserSessionsRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[Response](c.Client, req, false, 204)
+}
+
+// ListUserTenants List the tenants a user belongs to
+//
+// Corresponds with GET /v1/realms/{realm}/users/{user}/tenants (the `ListUserTenants` operationId).
+func (c *Client) ListUserTenants(ctx context.Context, realm string, user string, params *ListUserTenantsParams, reqEditors ...RequestEditorFn) (*UserMembershipCollection, error) {
+	req, err := NewListUserTenantsRequest(c.Server, realm, user, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[UserMembershipCollection](c.Client, req, true, 200)
+}
+
+// SendUserVerification Resend the verification email
+//
+// Answers 409 when the address is already verified.
+//
+// Corresponds with POST /v1/realms/{realm}/users/{user}/verification (the `SendUserVerification` operationId).
+func (c *Client) SendUserVerification(ctx context.Context, realm string, user string, reqEditors ...RequestEditorFn) (*SendUserVerificationResult, error) {
+	req, err := NewSendUserVerificationRequest(c.Server, realm, user)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return transport.Execute[SendUserVerificationResult](c.Client, req, true, 202)
 }
 
 // NewListClientsRequest constructs an http.Request for the ListClients method
@@ -2603,6 +5287,310 @@ func NewUpdateResourceRequestWithBody(server string, realm string, resource stri
 	return req, nil
 }
 
+// NewListRolesRequest constructs an http.Request for the ListRoles method
+func NewListRolesRequest(server string, realm string, params *ListRolesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/roles", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[name]", *params.FilterName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterKind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[kind]", *params.FilterKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterTenant != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[tenant]", *params.FilterTenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateRoleRequest calls the generic CreateRole builder with application/json body
+func NewCreateRoleRequest(server string, realm string, body CreateRoleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateRoleRequestWithBody(server, realm, "application/json", bodyReader)
+}
+
+// NewCreateRoleRequestWithBody constructs an http.Request for the CreateRole method, with any body, and a specified content type
+func NewCreateRoleRequestWithBody(server string, realm string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/roles", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteRoleRequest constructs an http.Request for the DeleteRole method
+func NewDeleteRoleRequest(server string, realm string, role string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role", role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/roles/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRoleRequest constructs an http.Request for the GetRole method
+func NewGetRoleRequest(server string, realm string, role string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role", role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/roles/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateRoleRequest calls the generic UpdateRole builder with application/json body
+func NewUpdateRoleRequest(server string, realm string, role string, body UpdateRoleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateRoleRequestWithBody(server, realm, role, "application/json", bodyReader)
+}
+
+// NewUpdateRoleRequestWithBody constructs an http.Request for the UpdateRole method, with any body, and a specified content type
+func NewUpdateRoleRequestWithBody(server string, realm string, role string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "role", role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/roles/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListSocialProvidersRequest constructs an http.Request for the ListSocialProviders method
 func NewListSocialProvidersRequest(server string, realm string, params *ListSocialProvidersParams) (*http.Request, error) {
 	var err error
@@ -2903,6 +5891,1359 @@ func NewUpdateSocialProviderRequestWithBody(server string, realm string, socialP
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListTenantsRequest constructs an http.Request for the ListTenants method
+func NewListTenantsRequest(server string, realm string, params *ListTenantsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[name]", *params.FilterName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterSlug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[slug]", *params.FilterSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterPersonal != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[personal]", *params.FilterPersonal, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateTenantRequest calls the generic CreateTenant builder with application/json body
+func NewCreateTenantRequest(server string, realm string, body CreateTenantJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateTenantRequestWithBody(server, realm, "application/json", bodyReader)
+}
+
+// NewCreateTenantRequestWithBody constructs an http.Request for the CreateTenant method, with any body, and a specified content type
+func NewCreateTenantRequestWithBody(server string, realm string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteTenantRequest constructs an http.Request for the DeleteTenant method
+func NewDeleteTenantRequest(server string, realm string, tenant string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTenantRequest constructs an http.Request for the GetTenant method
+func NewGetTenantRequest(server string, realm string, tenant string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateTenantRequest calls the generic UpdateTenant builder with application/json body
+func NewUpdateTenantRequest(server string, realm string, tenant string, body UpdateTenantJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateTenantRequestWithBody(server, realm, tenant, "application/json", bodyReader)
+}
+
+// NewUpdateTenantRequestWithBody constructs an http.Request for the UpdateTenant method, with any body, and a specified content type
+func NewUpdateTenantRequestWithBody(server string, realm string, tenant string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListTenantMembersRequest constructs an http.Request for the ListTenantMembers method
+func NewListTenantMembersRequest(server string, realm string, tenant string, params *ListTenantMembersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s/members", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteTenantMemberRequest constructs an http.Request for the DeleteTenantMember method
+func NewDeleteTenantMemberRequest(server string, realm string, tenant string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s/members/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTenantMemberRequest constructs an http.Request for the GetTenantMember method
+func NewGetTenantMemberRequest(server string, realm string, tenant string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s/members/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutTenantMemberRequest calls the generic PutTenantMember builder with application/json body
+func NewPutTenantMemberRequest(server string, realm string, tenant string, user string, body PutTenantMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutTenantMemberRequestWithBody(server, realm, tenant, user, "application/json", bodyReader)
+}
+
+// NewPutTenantMemberRequestWithBody constructs an http.Request for the PutTenantMember method, with any body, and a specified content type
+func NewPutTenantMemberRequestWithBody(server string, realm string, tenant string, user string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant", tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/tenants/%s/members/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListUsersRequest constructs an http.Request for the ListUsers method
+func NewListUsersRequest(server string, realm string, params *ListUsersParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[name]", *params.FilterName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterEmail != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[email]", *params.FilterEmail, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterBlocked != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[blocked]", *params.FilterBlocked, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterVerified != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[verified]", *params.FilterVerified, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateUserRequest calls the generic CreateUser builder with application/json body
+func NewCreateUserRequest(server string, realm string, body CreateUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateUserRequestWithBody(server, realm, "application/json", bodyReader)
+}
+
+// NewCreateUserRequestWithBody constructs an http.Request for the CreateUser method, with any body, and a specified content type
+func NewCreateUserRequestWithBody(server string, realm string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteUserRequest constructs an http.Request for the DeleteUser method
+func NewDeleteUserRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetUserRequest constructs an http.Request for the GetUser method
+func NewGetUserRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateUserRequest calls the generic UpdateUser builder with application/json body
+func NewUpdateUserRequest(server string, realm string, user string, body UpdateUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateUserRequestWithBody(server, realm, user, "application/json", bodyReader)
+}
+
+// NewUpdateUserRequestWithBody constructs an http.Request for the UpdateUser method, with any body, and a specified content type
+func NewUpdateUserRequestWithBody(server string, realm string, user string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUnblockUserRequest constructs an http.Request for the UnblockUser method
+func NewUnblockUserRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/block", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewBlockUserRequest constructs an http.Request for the BlockUser method
+func NewBlockUserRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/block", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResetUserMfaRequest constructs an http.Request for the ResetUserMfa method
+func NewResetUserMfaRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/mfa", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSendUserPasswordResetRequest constructs an http.Request for the SendUserPasswordReset method
+func NewSendUserPasswordResetRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/password-reset", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListUserRolesRequest constructs an http.Request for the ListUserRoles method
+func NewListUserRolesRequest(server string, realm string, user string, params *ListUserRolesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/roles", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSyncUserRolesRequest calls the generic SyncUserRoles builder with application/json body
+func NewSyncUserRolesRequest(server string, realm string, user string, body SyncUserRolesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSyncUserRolesRequestWithBody(server, realm, user, "application/json", bodyReader)
+}
+
+// NewSyncUserRolesRequestWithBody constructs an http.Request for the SyncUserRoles method, with any body, and a specified content type
+func NewSyncUserRolesRequestWithBody(server string, realm string, user string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/roles", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeUserSessionsRequest constructs an http.Request for the RevokeUserSessions method
+func NewRevokeUserSessionsRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/sessions", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListUserTenantsRequest constructs an http.Request for the ListUserTenants method
+func NewListUserTenantsRequest(server string, realm string, user string, params *ListUserTenantsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/tenants", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSendUserVerificationRequest constructs an http.Request for the SendUserVerification method
+func NewSendUserVerificationRequest(server string, realm string, user string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "realm", realm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user", user, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/realms/%s/users/%s/verification", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }

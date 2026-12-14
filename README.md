@@ -14,9 +14,9 @@ go get github.com/use-lock/client-go
 
 | Package | API | Base URL |
 | --- | --- | --- |
-| `github.com/use-lock/client-go/admin` | Create, update, list, and delete realms | `https://lock.example/api` |
-| `github.com/use-lock/client-go/management` | Manage a realm's clients, resources, and social providers | `https://lock.example/api` |
-| `github.com/use-lock/client-go/auth` | OAuth, OpenID Connect, user info, and discovery | The realm issuer, such as `https://staging.example` |
+| `github.com/use-lock/client-go/admin` | Create, update, list, and delete realms and their theme assets | `https://lock.example/api` |
+| `github.com/use-lock/client-go/management` | Manage a realm's clients, resources, social providers, users, roles, and tenants | `https://lock.example/api` |
+| `github.com/use-lock/client-go/auth` | OAuth, OpenID Connect, user info, discovery, and the signed-in user's account (`/v1/me`) | The realm issuer, such as `https://staging.example` |
 
 The root package provides the shared `APIError` and `Response` types. Both are also available through each API package.
 

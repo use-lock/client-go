@@ -1,0 +1,96 @@
+{
+  "$comment": "Corrections for schemas Lock's OpenAPI export gets wrong (array shapes, string maps and free-form objects). Each entry replaces a property's schema in every document that has it. Remove an entry once Lock exports the property correctly.",
+  "schemas": {
+    "RoleReference": {
+      "type": "object",
+      "title": "RoleReference",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The UUID of the role."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the role."
+        }
+      }
+    }
+  },
+  "properties": {
+    "AccountData.properties": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Free-form JSON object the user and administrators keep on the account."
+    },
+    "UserData.properties": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Free-form JSON object the user and administrators keep on the account."
+    },
+    "CreateUserData.properties": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Free-form JSON object for the application's own user properties, at most 16 KB."
+    },
+    "UpdateUserData.properties": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "A JSON merge patch (RFC 7396) for the user's properties: keys set to `null` are removed, objects merge, other values replace."
+    },
+    "UpdateAccountData.properties": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "A JSON merge patch (RFC 7396) for the properties: keys set to `null` are removed, objects merge, other values replace."
+    },
+    "UserData.roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RoleReference"
+      },
+      "description": "Realm-wide roles the user holds, sorted by name. Tenant roles are listed with the tenant memberships."
+    },
+    "UserMembershipData.roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RoleReference"
+      },
+      "description": "Roles the user holds in the tenant, sorted by name."
+    },
+    "TenantMemberData.roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RoleReference"
+      },
+      "description": "Roles the user holds in the tenant, sorted by name."
+    },
+    "SyncUserRolesData.roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "UUIDs of the realm-wide roles the user holds afterwards. Roles left out are taken away; an empty list takes all of them away."
+    },
+    "RealmTheme.values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The theme settings by name: Lattice tokens such as `--lt-primary` and settings such as `logo-url`."
+    },
+    "RealmThemePatch.values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Any subset of the theme settings by name. Settings left out keep their value; `null` clears one."
+    }
+  }
+}
